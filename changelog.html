@@ -8,7 +8,7 @@
   <title>Changelog — COSMO</title>
   <link rel="icon" href="assets/logo-64.png">
   <link rel="alternate" hreflang="fr" href="fr/changelog.html">
-  <link rel="stylesheet" href="style.css?v=20261116a">
+  <link rel="stylesheet" href="style.css?v=20261129a">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -37,6 +37,17 @@
   <h1>Changelog</h1>
   <p class="lead">What changes from one version of COSMO to the next.</p>
   <section class="release">
+    <h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 November 2026</time></h2>
+    <p class="release-headline">My sky: all your images on the sky, as in a planetarium</p>
+    <ul>
+      <li><strong>My sky</strong> (new, Ctrl+K): the whole sky with your images laid at their place, and the <strong>Messier</strong>, <strong>Caldwell</strong>, <strong>NGC</strong> and <strong>IC</strong> objects as an album that fills up as you photograph them, each with a thumbnail cut from your own image. Its card opens the image again. Other images can be added: they are recognised from their stars alone, on your computer.</li>
+      <li><strong>COSMOSharp</strong> resolves much more of the core of globular clusters into stars, where it left a blurry, streaked glow. <strong>One Click</strong> has a new <strong>Star clusters</strong> card with its own pipeline.</li>
+      <li><strong>Stack</strong>: Dwarflab's "Duo-Band" and "HO" are one filter (subs, flats, colour profiles); mosaic panels are numbered in the order they were shot; darks, flats and biases chosen by hand are remembered for each folder. A bright comet no longer leaves a dark band along its motion, and clicking a sub in the table shows it in the graphs.</li>
+      <li><strong>Window</strong>: a new logo and new icons. <strong>Apply Crop</strong> and <strong>Open in COSMO</strong> answer the click at once. <strong>Export</strong> proposes the folder of the current image. A skipped Nebula or Stars step no longer blocks after Recombine, and the RC-Astro licence check says what the tool answered.</li>
+    </ul>
+    <figure class="release-figure"><img src="assets/release-0.14-mysky-en.jpg" alt="My sky: Seestar stacks laid at their place on the sky, and the Messier objects photographed, each with a thumbnail from its image." loading="lazy"><figcaption>My sky: Seestar stacks laid at their place on the sky, and the Messier objects photographed, each with a thumbnail from its image.</figcaption></figure>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.13.0</span> <time datetime="2026-11-23">23 November 2026</time></h2>
     <p class="release-headline">A star catalogue on your computer: fields are recognised anywhere in the sky, without waiting on the Gaia servers</p>
     <ul>
@@ -47,8 +58,8 @@
       <li><strong>Remove halo</strong> takes off the halos of several stars in one step: right-click each one, it keeps its own circles (<em>Forget this star</em> takes it out). <strong>HDR multiscale</strong> no longer digs a dark disc around bright stars. <strong>Star colours</strong> only touches the stars, and a pipeline used on another image no longer keeps the sky position of the first. When Stretch was skipped, the Nebula and Stars tools say how to go on instead of asking for an impossible Stretch. Bug fix: switching the view with no step selected no longer raises an error.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.12.0</span> <time datetime="2026-11-19">19 November 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.12.0</span> <time datetime="2026-11-19">19 November 2026</time></h2></summary>
     <p class="release-headline">Up to 14 times faster on Windows: the AI engines now run on the graphics card</p>
     <ul>
       <li><strong>Graphics card on Windows</strong>: COSMOStars, COSMODenoise and COSMOSharp now run on the PC's graphics card through DirectML, whatever its brand (NVIDIA, AMD, Intel), instead of the processor. On an RTX 4080 SUPER with a 6 Mpx Seestar stack: <strong>Separate stars</strong> 4.5 times faster (29.4 s → 6.5 s), <strong>Denoise</strong> 14 times (20.9 s → 1.5 s), <strong>Sharpen</strong> 5.3 times (23.9 s → 4.5 s). On a laptop with two graphics chips the more powerful one is used, and on Linux the engines are faster on the processor too.</li>
@@ -60,7 +71,7 @@
     </ul>
     <figure class="release-figure"><img src="assets/release-0.12-gpu-en.png" alt="COSMO 0.11 on the processor against COSMO 0.12 on the graphics card, the same PC (RTX 4080 SUPER) and the same 6 Mpx Seestar stack of M 42." loading="lazy"><figcaption>COSMO 0.11 on the processor against COSMO 0.12 on the graphics card, the same PC (RTX 4080 SUPER) and the same 6 Mpx Seestar stack of M 42.</figcaption></figure>
     <figure class="release-figure"><img src="assets/release-0.12-annotation-en.jpg" alt="Annotation: the lines prefilled from the file of a Seestar stack of M 27, with the COSMO logo, in the bottom right corner." loading="lazy"><figcaption>Annotation: the lines prefilled from the file of a Seestar stack of M 27, with the COSMO logo, in the bottom right corner.</figcaption></figure>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.11.0</span> <time datetime="2026-11-16">16 November 2026</time></h2></summary>
     <p class="release-headline">Monochrome cameras: COSMO now takes them from the subs to the final image</p>
@@ -243,7 +254,7 @@
   </nav>
   <small>© 2026 COSMO</small>
 </footer>
-<script src="app.js?v=20261116a"></script>
+<script src="app.js?v=20261129a"></script>
 <!-- mesure d'audience : GoatCounter, sans cookie ; les statistiques ne sont visibles que du proprietaire -->
 <script data-goatcounter="https://cosmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

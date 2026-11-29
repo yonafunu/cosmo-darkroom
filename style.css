@@ -469,6 +469,10 @@ a.tile:hover { border-color: rgba(138, 180, 248, 0.45); transform: translateY(-2
 .tile.wide { grid-column: span 2; }
 .tile.wide:not(.tools) { flex-direction: row; }
 .tile.wide:not(.tools) > .swap { flex: 0 0 42%; height: auto; min-height: 230px; }
+/* la nouveaute de la version, sur toute la largeur : la capture entiere, le texte a cote */
+.tile.full { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+.tile.full > .swap { flex: 0 0 64%; height: auto; aspect-ratio: 1600 / 956; }
+@media (max-width: 860px) { .tile.full { flex-direction: column; align-items: stretch; } .tile.full > .swap { flex: none; } }
 .tile-text { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 20px 20px; }
 .tile-text h3 { font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; }
 .tile-text p { font-size: 14.5px; line-height: 1.5; color: var(--soft); }

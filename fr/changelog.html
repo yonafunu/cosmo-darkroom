@@ -8,7 +8,7 @@
   <title>Nouveautés — COSMO</title>
   <link rel="icon" href="../assets/logo-64.png">
   <link rel="alternate" hreflang="en" href="../changelog.html">
-  <link rel="stylesheet" href="../style.css?v=20261116a">
+  <link rel="stylesheet" href="../style.css?v=20261129a">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -37,6 +37,17 @@
   <h1>Nouveautés</h1>
   <p class="lead">Ce qui change d'une version de COSMO à la suivante.</p>
   <section class="release">
+    <h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 novembre 2026</time></h2>
+    <p class="release-headline">Mon ciel : toutes vos images sur le ciel, comme dans un planétarium</p>
+    <ul>
+      <li><strong>Mon ciel</strong> (nouveau, Ctrl+K) : le ciel entier avec vos images posées à leur place, et les objets <strong>Messier</strong>, <strong>Caldwell</strong>, <strong>NGC</strong> et <strong>IC</strong> en un album qui se remplit au fil de vos photos, chacun avec une vignette découpée dans votre propre image. Sa fiche rouvre l'image. On peut en ajouter d'autres : elles sont reconnues par leurs seules étoiles, sur votre ordinateur.</li>
+      <li><strong>COSMOSharp</strong> résout en étoiles une bien plus grande part du cœur des amas globulaires, là où il laissait une lueur floue et striée. <strong>One Click</strong> a une nouvelle carte <strong>Amas d'étoiles</strong>, avec son propre pipeline.</li>
+      <li><strong>Stack</strong> : « Duo-Band » et « HO » de Dwarflab sont un seul filtre (poses, flats, profils de couleur) ; les panneaux d'une mosaïque sont numérotés dans l'ordre de prise de vue ; les darks, flats et biases choisis à la main sont retenus pour chaque dossier. Une comète brillante ne laisse plus de bande sombre le long de son mouvement, et un clic sur une pose du tableau la montre dans les graphiques.</li>
+      <li><strong>Fenêtre</strong> : un nouveau logo et de nouvelles icônes. <strong>Apply Crop</strong> et <strong>Open in COSMO</strong> répondent au clic immédiatement. <strong>Export</strong> propose le dossier de l'image en cours. Une étape Nebula ou Stars sautée ne bloque plus après Recombine, et la vérification de licence RC-Astro dit ce que l'outil a répondu.</li>
+    </ul>
+    <figure class="release-figure"><img src="../assets/release-0.14-mysky-fr.jpg" alt="Mon ciel : des piles Seestar posées à leur place sur le ciel, et les objets Messier photographiés, chacun avec une vignette de son image." loading="lazy"><figcaption>Mon ciel : des piles Seestar posées à leur place sur le ciel, et les objets Messier photographiés, chacun avec une vignette de son image.</figcaption></figure>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.13.0</span> <time datetime="2026-11-23">23 novembre 2026</time></h2>
     <p class="release-headline">Un catalogue d'étoiles sur votre ordinateur : les champs sont reconnus partout dans le ciel, sans attendre les serveurs de Gaia</p>
     <ul>
@@ -47,8 +58,8 @@
       <li><strong>Remove halo</strong> retire les halos de plusieurs étoiles en une seule étape : clic droit sur chacune, elle garde ses propres cercles (<em>Oublier cette étoile</em> la retire). <strong>HDR multiscale</strong> ne creuse plus de disque sombre autour des étoiles brillantes. <strong>Star colours</strong> ne touche plus que les étoiles, et un pipeline appliqué à une autre image ne garde plus la position du ciel de la première. Quand le Stretch a été sauté, les outils de Nebula et de Stars disent comment continuer au lieu de réclamer un Stretch impossible. Bug corrigé : changer de vue sans étape sélectionnée ne provoque plus d'erreur.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.12.0</span> <time datetime="2026-11-19">19 novembre 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.12.0</span> <time datetime="2026-11-19">19 novembre 2026</time></h2></summary>
     <p class="release-headline">Jusqu'à 14 fois plus rapide sous Windows : les moteurs d'IA tournent maintenant sur la carte graphique</p>
     <ul>
       <li><strong>Carte graphique sous Windows</strong> : COSMOStars, COSMODenoise et COSMOSharp tournent maintenant sur la carte graphique du PC par DirectML, quelle que soit sa marque (NVIDIA, AMD, Intel), au lieu du processeur. Sur une RTX 4080 SUPER avec une pile Seestar de 6 Mpx : <strong>Separate stars</strong> 4,5 fois plus rapide (29,4 s → 6,5 s), <strong>Denoise</strong> 14 fois (20,9 s → 1,5 s), <strong>Sharpen</strong> 5,3 fois (23,9 s → 4,5 s). Sur un portable à deux puces graphiques, la plus puissante est utilisée, et sous Linux les moteurs vont aussi plus vite sur le processeur.</li>
@@ -60,7 +71,7 @@
     </ul>
     <figure class="release-figure"><img src="../assets/release-0.12-gpu-fr.png" alt="COSMO 0.11 sur le processeur contre COSMO 0.12 sur la carte graphique, sur le même PC (RTX 4080 SUPER) et la même pile Seestar de M 42, 6 Mpx." loading="lazy"><figcaption>COSMO 0.11 sur le processeur contre COSMO 0.12 sur la carte graphique, sur le même PC (RTX 4080 SUPER) et la même pile Seestar de M 42, 6 Mpx.</figcaption></figure>
     <figure class="release-figure"><img src="../assets/release-0.12-annotation-fr.jpg" alt="Annotation : les lignes pré-remplies depuis le fichier d'une pile Seestar de M 27, avec le logo COSMO, dans le coin en bas à droite." loading="lazy"><figcaption>Annotation : les lignes pré-remplies depuis le fichier d'une pile Seestar de M 27, avec le logo COSMO, dans le coin en bas à droite.</figcaption></figure>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.11.0</span> <time datetime="2026-11-16">16 novembre 2026</time></h2></summary>
     <p class="release-headline">Caméras monochromes : COSMO les prend maintenant en charge des poses brutes à l'image finale</p>
@@ -243,7 +254,7 @@
   </nav>
   <small>© 2026 COSMO</small>
 </footer>
-<script src="../app.js?v=20261116a"></script>
+<script src="../app.js?v=20261129a"></script>
 <!-- mesure d'audience : GoatCounter, sans cookie ; les statistiques ne sont visibles que du proprietaire -->
 <script data-goatcounter="https://cosmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
