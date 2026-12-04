@@ -37,6 +37,16 @@
   <h1>Nouveautés</h1>
   <p class="lead">Ce qui change d'une version de COSMO à la suivante.</p>
   <section class="release">
+    <h2><span class="release-version">0.14.1</span> <time datetime="2026-12-04">4 décembre 2026</time></h2>
+    <ul>
+      <li><strong>Stack</strong> garde la pile dans le dossier que vous ouvrez, que les poses y soient à même ou dans Light, des nuits ou des filtres : <strong>Export</strong> propose ce dossier ; un dossier nommé Light, ou le dossier « _sub » d'un Seestar, la garde à côté. Des poses sans filtre ne donnent plus à la pile un nom avec « ___ ».</li>
+      <li><strong>Stretch</strong> fonctionne sur les piles de plusieurs durées de pose, au ciel très faible : l'image ne reste plus sombre, et les histogrammes et les cases de niveaux suivent un tel ciel. Le zoom de l'histogramme au trackpad suit le geste, un balayage latéral le fait défiler et un pincement zoome.</li>
+      <li><strong>Crop</strong> : une petite croix marque le centre du cadre, pour centrer un sujet ; elle suit le cadre et reste lisible sur une étoile brillante ou une nébuleuse, à tout zoom.</li>
+      <li><strong>SHO mix</strong> sur des fichiers Hα, OIII et SII séparés : les étoiles brillantes ne laissent plus de tache sombre une fois retirées (choisir une proposition dans l'atelier de mélange leur retirait de nouveau leurs halos), et les liserés brillants et petits nœuds d'une nébuleuse ne sont plus pris pour des étoiles ni peints en orange ; sans SII, les propositions restent en HOO.</li>
+      <li><strong>Separate stars</strong> et <strong>Stars</strong> (StarXTerminator, COSMOStars) : une nouvelle option, <em>Combler les trous noirs autour de quelques étoiles</em>, pour les quelques étoiles qui laissent un trou noir dans l'image sans étoiles — BlurXTerminator qui resserre une étoile entourée d'un anneau, que la réduction ou le retrait des étoiles découvre ensuite. Chaque trou est comblé au niveau de la nébuleuse autour, seulement là où était l'étoile ; une étoile posée sur une bande ou un filament sombre le garde. Décochée par défaut : sur un champ plein de filaments, un vide sombre entre deux d'entre eux peut être pris pour un trou.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 novembre 2026</time></h2>
     <p class="release-headline">Mon ciel : toutes vos images sur le ciel, comme dans un planétarium</p>
     <ul>
@@ -47,8 +57,8 @@
     </ul>
     <figure class="release-figure"><img src="../assets/release-0.14-mysky-fr.jpg" alt="Mon ciel : des piles Seestar posées à leur place sur le ciel, et les objets Messier photographiés, chacun avec une vignette de son image." loading="lazy"><figcaption>Mon ciel : des piles Seestar posées à leur place sur le ciel, et les objets Messier photographiés, chacun avec une vignette de son image.</figcaption></figure>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.13.0</span> <time datetime="2026-11-23">23 novembre 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.13.0</span> <time datetime="2026-11-23">23 novembre 2026</time></h2></summary>
     <p class="release-headline">Un catalogue d'étoiles sur votre ordinateur : les champs sont reconnus partout dans le ciel, sans attendre les serveurs de Gaia</p>
     <ul>
       <li><strong>Catalogue d'étoiles</strong> (nouveau, <em>Outils › Catalogue d'étoiles</em>) : les étoiles de Gaia jusqu'à la magnitude 15, avec leurs distances et leurs mouvements, téléchargées une fois sur votre ordinateur, zone par zone quand un champ en a besoin ou tout le ciel d'un coup. Le <strong>Lab</strong> montre un champ en quelques secondes au lieu de plusieurs minutes, <strong>Colour calibration</strong> et <strong>Star colours</strong> le lisent en premier, et les serveurs de Gaia ne sont interrogés que lorsqu'une zone manque.</li>
@@ -57,7 +67,7 @@
       <li><strong>Fenêtre</strong> : des boutons <strong>−</strong> et <strong>+</strong> à côté du pourcentage de zoom (un clic sur le pourcentage affiche l'image à 100 %) ; sur une fenêtre étroite, les boutons de la barre du haut deviennent des icônes dont le nom s'affiche au survol, et la <strong>carte du signal sur bruit</strong> passe dans la fenêtre <strong>Analysis</strong>. Une image linéaire s'affiche comme le Stretch par défaut la rendra : la luminosité ne saute plus à l'étape Stretch. <strong>Export</strong> et <strong>Open</strong> retournent au dossier choisi la dernière fois.</li>
       <li><strong>Remove halo</strong> retire les halos de plusieurs étoiles en une seule étape : clic droit sur chacune, elle garde ses propres cercles (<em>Oublier cette étoile</em> la retire). <strong>HDR multiscale</strong> ne creuse plus de disque sombre autour des étoiles brillantes. <strong>Star colours</strong> ne touche plus que les étoiles, et un pipeline appliqué à une autre image ne garde plus la position du ciel de la première. Quand le Stretch a été sauté, les outils de Nebula et de Stars disent comment continuer au lieu de réclamer un Stretch impossible. Bug corrigé : changer de vue sans étape sélectionnée ne provoque plus d'erreur.</li>
     </ul>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.12.0</span> <time datetime="2026-11-19">19 novembre 2026</time></h2></summary>
     <p class="release-headline">Jusqu'à 14 fois plus rapide sous Windows : les moteurs d'IA tournent maintenant sur la carte graphique</p>

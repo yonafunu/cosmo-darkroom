@@ -37,6 +37,16 @@
   <h1>Changelog</h1>
   <p class="lead">What changes from one version of COSMO to the next.</p>
   <section class="release">
+    <h2><span class="release-version">0.14.1</span> <time datetime="2026-12-04">4 December 2026</time></h2>
+    <ul>
+      <li><strong>Stack</strong> keeps the stack inside the folder you open, whether the subs lie in it or in Light, nights or filters, so <strong>Export</strong> proposes that folder; a folder named Light, or a Seestar "_sub" folder, keeps it beside. Subs without a filter no longer give the stack a name with "___".</li>
+      <li><strong>Stretch</strong> works on stacks of several exposure lengths, whose sky is very faint: the image no longer stays dark, and the histograms and level boxes follow such a sky. Zooming the histogram with a trackpad follows the swipe, a sideways swipe pans it and a pinch zooms.</li>
+      <li><strong>Crop</strong>: a small cross marks the centre of the frame, to centre a subject; it follows the frame and stays readable over a bright star or nebula, at any zoom.</li>
+      <li><strong>SHO mix</strong> on separate Hα, OIII and SII files: bright stars no longer leave a dark blotch once removed (choosing a proposal in the mixing workshop took their halos out again), and the bright rims and small knots of a nebula are no longer taken for stars and painted orange; without SII the proposals stay HOO.</li>
+      <li><strong>Separate stars</strong> and <strong>Stars</strong> (StarXTerminator, COSMOStars): a new option, <em>Fill the dark holes round a few stars</em>, for the few stars that leave a dark hole in the image without stars — BlurXTerminator sharpening a star with a ring round it, which reducing or removing the stars then uncovers. Each hole is filled to the level of the nebula round it, only where the star was; a star on a dark lane or filament keeps it. Unticked by default: on a field full of filaments, a dark gap between two of them can be taken for a hole.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 November 2026</time></h2>
     <p class="release-headline">My sky: all your images on the sky, as in a planetarium</p>
     <ul>
@@ -47,8 +57,8 @@
     </ul>
     <figure class="release-figure"><img src="assets/release-0.14-mysky-en.jpg" alt="My sky: Seestar stacks laid at their place on the sky, and the Messier objects photographed, each with a thumbnail from its image." loading="lazy"><figcaption>My sky: Seestar stacks laid at their place on the sky, and the Messier objects photographed, each with a thumbnail from its image.</figcaption></figure>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.13.0</span> <time datetime="2026-11-23">23 November 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.13.0</span> <time datetime="2026-11-23">23 November 2026</time></h2></summary>
     <p class="release-headline">A star catalogue on your computer: fields are recognised anywhere in the sky, without waiting on the Gaia servers</p>
     <ul>
       <li><strong>Star catalogue</strong> (new, <em>Tools › Star catalogue</em>): the Gaia stars down to magnitude 15, with their distances and motions, downloaded once to your computer, zone by zone when a field needs it or the whole sky at once. The <strong>Lab</strong> shows a field in seconds instead of minutes, <strong>Colour calibration</strong> and <strong>Star colours</strong> read it first, and the Gaia servers are only asked when a zone is missing.</li>
@@ -57,7 +67,7 @@
       <li><strong>Window</strong>: <strong>−</strong> and <strong>+</strong> buttons beside the zoom percentage (a click on the percentage shows the image at 100 %); on a narrow window the top bar's buttons become icons whose name shows when hovered, and the <strong>S/N map</strong> moved into the <strong>Analysis</strong> window. A linear image is shown as the default Stretch will make it: the brightness no longer jumps at the Stretch step. <strong>Export</strong> and <strong>Open</strong> go back to the folder you chose last time.</li>
       <li><strong>Remove halo</strong> takes off the halos of several stars in one step: right-click each one, it keeps its own circles (<em>Forget this star</em> takes it out). <strong>HDR multiscale</strong> no longer digs a dark disc around bright stars. <strong>Star colours</strong> only touches the stars, and a pipeline used on another image no longer keeps the sky position of the first. When Stretch was skipped, the Nebula and Stars tools say how to go on instead of asking for an impossible Stretch. Bug fix: switching the view with no step selected no longer raises an error.</li>
     </ul>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.12.0</span> <time datetime="2026-11-19">19 November 2026</time></h2></summary>
     <p class="release-headline">Up to 14 times faster on Windows: the AI engines now run on the graphics card</p>
