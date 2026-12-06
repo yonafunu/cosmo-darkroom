@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07080c">
   <meta name="description" content="Download 55 Seestar S50 Pro subs of the globular cluster M 13 and a ready-made COSMO pipeline, then stack and process them step by step.">
-  <title>Tutorial — COSMO</title>
+  <title>M 13, from the subs to the image — COSMO</title>
   <link rel="icon" href="assets/logo-64.png">
   <link rel="alternate" hreflang="fr" href="fr/tutorial-m13.html">
-  <link rel="stylesheet" href="style.css?v=20261129a">
+  <link rel="stylesheet" href="style.css?v=20261206a">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
   <nav id="menu" aria-label="Main navigation">
     <a href="index.html#software">Features</a>
     <a href="index.html#gallery">Gallery</a>
-    <a href="guide.html">Guide</a>
+    <a href="tutorials.html">Tutorials</a>
     <a href="changelog.html">Changelog</a>
     <a class="nav-social" href="https://www.facebook.com/profile.php?id=61596157228182" rel="noopener" title="Facebook" aria-label="Facebook" data-goatcounter-click="follow-facebook-header"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4V14h2.8v8z"/></svg><span>Facebook</span></a>
     <a class="nav-support" href="https://ko-fi.com/cosmoastro" rel="noopener" data-donate data-goatcounter-click="support-kofi"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Support</a>
@@ -32,42 +32,31 @@
     <a class="lang" href="fr/tutorial-m13.html" hreflang="fr" lang="fr">Français</a>
   </nav>
 </header>
-<main class="doc" id="content">
-  <p class="eyebrow">Tutorial</p>
-  <h1>M 13, from the subs to the image</h1>
-  <p class="lead">A real dataset and a ready-made processing: 55 subs of the globular cluster M 13 taken with a Seestar S50 Pro, and the COSMO pipeline that turns them into an image. Each step below is the one you will see on screen.</p>
-  <div class="actions"><a class="button primary" href="https://github.com/yonafunu/cosmo-darkroom/releases/download/data-m13/M13_Seestar_S50Pro.zip" data-goatcounter-click="tutorial-m13-data">Download the dataset · 740 MB</a></div>
-
-  <h2><span>01</span> Download the data</h2>
-  <p>The archive (740 MB) holds:</p>
-  <ol><li><code>M13_Seestar_S50Pro/</code>: 55 subs of 30 s, IR-cut filter, as the Seestar saves them (FITS, colour sensor). They are calibrated in the camera: no darks, flats or bias to add.</li><li><code>M13-tutorial.cosmopipe</code>: the pipeline used below.</li></ol>
-  <p>Unzip it anywhere. In the FITS headers, the site coordinates were removed; the pixels are unchanged.</p>
-  <p>The data are under the <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener">CC BY-NC 4.0</a> licence: you may use, share and adapt them, and publish what you make of them, crediting <em>Data: COSMO — cosmo-astro.com, CC BY-NC 4.0</em>. No commercial use.</p>
-
-  <h2><span>02</span> Stack</h2>
-  <p>In COSMO, <strong>File › Stack sub-exposures…</strong>, then <strong>Choose a folder…</strong> and pick <code>M13_Seestar_S50Pro</code>. COSMO reads the headers: a colour camera, 55 × 30 s, one night, calibrated in the camera.</p>
-  <p><strong>Analyse the 55 subs</strong> measures the sharpness and the transparency of each sub and aligns them. The centre then shows every sub as a small picture, with what became of it written on it.</p>
-  <figure><img src="assets/tutorial-m13-selection-en.jpg" alt="The Stack window at the Selection step: every sub as a small picture, those set aside labelled" width="1440" height="900" loading="lazy"><figcaption>The Selection step on this dataset.</figcaption></figure>
-  <p>On this night, COSMO sets 29 subs aside: the first 11, taken while the sky was still bright after sunset, and 18 it measured as cloudy (their transparency is too low). The box above the choice says so. If a sub set aside looks fine to you, right-click it to keep it.</p>
-  <p><strong>Stack the 26 subs</strong>, then <strong>Open in COSMO ↗</strong>. The stack is saved as a FITS file in the folder of the subs.</p>
-
-  <h2><span>03</span> Import the pipeline</h2>
-  <p><strong>Pipeline › Import pipeline…</strong> and pick <code>M13-tutorial.cosmopipe</code>. Its steps take their place on the left, in order:</p>
-  <ol><li><strong>Crop</strong>: the frame to keep, without the uneven edges of the stack.</li><li><strong>Background</strong>: removes the gradient and neutralises the sky.</li><li><strong>Sharpen</strong> and <strong>Denoise</strong>: on the linear image, before the stretch.</li><li><strong>Stretch</strong>: arcsinh, which keeps the colour of the stars.</li><li><strong>Separate stars</strong>, then <strong>Star colours</strong> on the stars alone.</li><li><strong>Recombine</strong> brings the stars back, and <strong>Curves</strong> sets the contrast.</li></ol>
-  <figure><img src="assets/tutorial-m13-pipeline-en.jpg" alt="The COSMO window with the stack of M 13 and the steps of the imported pipeline on the left" width="1600" height="960" loading="lazy"></figure>
-
-  <h2><span>04</span> Apply the steps</h2>
-  <p>Start with <strong>Crop</strong>: the stack has a band along its top edge and uneven sides. Drag the frame inside them on the image, or click <strong>Trim edges</strong> 5%, then <strong>Apply</strong>.</p>
-  <p>Then click the next step: its settings open on the right. <strong>Preview</strong> shows the result, <strong>Apply</strong> keeps it and selects the following step. Going one step at a time shows what each one does.</p>
-  <p>To apply them all at once: <strong>⚡ One click</strong>, then <strong>Or apply the loaded pipeline as it is</strong>.</p>
-  <figure><img src="assets/tutorial-m13-result.jpg" alt="M 13 processed by the pipeline: the globular cluster resolved to its core, among the field stars" width="1600" height="1000" loading="lazy"><figcaption>Every step applied with the settings of the pipeline: a detail of the exported image, at full resolution.</figcaption></figure>
-  <p>Each step can then be set differently: select it, <strong>Adjust this step</strong>, change its settings; <strong>Preview final result</strong> recomputes the steps after it, with their settings, and <strong>Keep revision</strong> keeps it.</p>
-
-  <h2><span>05</span> Export</h2>
-  <p><strong>File › Export…</strong> writes the image: 16-bit TIFF to go on elsewhere, JPEG or PNG to share. <strong>Pipeline › Save as new pipeline…</strong> keeps your version of the recipe for your own clusters.</p>
-  <p>The <strong>Star clusters</strong> card of <strong>⚡ One click</strong> runs the same recipe on any cluster; it uses GraXpert for the background when GraXpert is installed.</p>
-
-  <div class="actions"><a class="button ghost" href="guide.html">Getting started</a></div>
+<main class="tuto" id="content">
+  <section class="tuto-hero">
+    <div>
+      <p class="eyebrow pink">Tutorial · globular cluster</p>
+      <h1>M 13, from the subs to the image</h1>
+      <p class="lead">Real subs and a ready-made pipeline. Follow the five steps: what is shown here is what you will see on screen.</p>
+      <div class="chips"><span>Seestar S50 Pro</span><span>55 subs × 30 s</span><span>IR-cut filter</span><span>Pipeline included</span></div>
+      <div class="get-data"><a class="button primary" href="https://github.com/yonafunu/cosmo-darkroom/releases/download/data-m13/M13_Seestar_S50Pro.zip" data-goatcounter-click="tutorial-m13-data">Download the data · 740 MB</a><small>Licence <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener">CC BY-NC 4.0</a> · credit « Data: COSMO — cosmo-astro.com »</small></div>
+    </div>
+    <figure><img src="assets/tutorial-m13-result.jpg" alt="The result of this tutorial (detail)" width="1600" height="1000"><figcaption>The result of this tutorial (detail)</figcaption></figure>
+  </section>
+  <ol class="stepper"><li><a href="#step-1"><b>1</b>Download</a></li><li><a href="#step-2"><b>2</b>Stack</a></li><li><a href="#step-3"><b>3</b>Import the pipeline</a></li><li><a href="#step-4"><b>4</b>Apply the steps</a></li><li><a href="#step-5"><b>5</b>Export</a></li></ol>
+  <section class="step" id="step-1"><div class="step-copy"><div class="num">01</div><h2>Download the data</h2><p>Everything is in one archive. Unzip it anywhere.</p><ol class="do"><li>The subs are calibrated in the camera: no darks, flats or bias to add.</li><li>In the FITS headers, the site coordinates were removed; the pixels are unchanged.</li></ol></div><figure><div class="files"><div class="zip"><i>🗜</i>M13_Seestar_S50Pro.zip<span>740 MB</span></div><ul><li><i>📁</i><code>M13_Seestar_S50Pro/</code><small>55 subs of 30 s, as the Seestar saves them</small></li><li><i>⚙</i><code>M13-tutorial.cosmopipe</code><small>the pipeline of this tutorial</small></li><li><i>📄</i><code>README.txt</code><small>contents and licence</small></li></ul></div></figure></section>
+  <section class="step flip" id="step-2"><div class="step-copy"><div class="num">02</div><h2>Stack</h2><p>COSMO measures each sub, sets aside the poor ones, aligns and stacks the rest.</p><ol class="do"><li><span class="ui">File</span> › <span class="ui">Stack sub-exposures…</span>, then <span class="ui">Choose a folder…</span> and pick the <code>M13_Seestar_S50Pro</code> folder.</li><li><span class="ui">Analyse the 55 subs</span>: each sub appears as a small picture, with what became of it written on it.</li><li><span class="ui">Stack the 26 subs</span>, then <span class="ui">Open in COSMO ↗</span>.</li></ol><div class="tally"><p class="flow-key">On this night, COSMO keeps 26 of the 55 subs:</p><div class="bar"><span class="bright" style="width:20.00%"></span><span class="cloudy" style="width:32.73%"></span><span class="kept" style="width:47.27%"></span></div><dl><div><dt class="kept"></dt><dd><b>26</b> stacked</dd></div><div><dt class="cloudy"></dt><dd><b>18</b> cloudy (transparency too low)</dd></div><div><dt class="bright"></dt><dd><b>11</b> bright sky, just after sunset</dd></div></dl></div><p class="tip"><strong>A sub set aside looks fine to you?</strong> Right-click it to keep it.</p></div><figure><img src="assets/tutorial-m13-selection-en.jpg" alt="The Selection step on this dataset." width="1440" height="900" loading="lazy"><figcaption>The Selection step on this dataset.</figcaption></figure></section>
+  <section class="step" id="step-3"><div class="step-copy"><div class="num">03</div><h2>Import the pipeline</h2><p>The nine steps of the recipe take their place on the left, in order.</p><ol class="do"><li><span class="ui">Pipeline</span> › <span class="ui">Import pipeline…</span> and pick <code>M13-tutorial.cosmopipe</code>.</li></ol><div class="flow"><span class="lin">Crop</span><i>›</i><span class="lin">Background</span><i>›</i><span class="lin">Sharpen</span><i>›</i><span class="lin">Denoise</span><i>›</i><span class="lin">Stretch</span><i>›</i><span class="str">Separate stars</span><i>›</i><span class="str">Star colours</span><i>›</i><span class="str">Recombine</span><i>›</i><span class="str">Curves</span></div><p class="flow-key"><b class="b">Blue</b>: on the linear image · <b class="p">pink</b>: after the stretch</p></div><figure><img src="assets/tutorial-m13-pipeline-en.jpg" alt="The stack open in COSMO, the steps of the pipeline on the left." width="1600" height="960" loading="lazy"><figcaption>The stack open in COSMO, the steps of the pipeline on the left.</figcaption></figure></section>
+  <section class="step whole" id="step-4"><div class="step-copy"><div class="num">04</div><h2>Apply the steps</h2><p>One step at a time, to see what each one does.</p><ol class="do"><li>Start with <span class="ui">Crop</span>: click <span class="ui">Trim edges</span> 5% to cut the uneven edges of the stack, then <span class="ui">Apply</span>.</li><li>Click the next step: <span class="ui">Preview</span> shows its effect, <span class="ui">Apply</span> keeps it and selects the following one.</li><li>To change an applied step: <span class="ui">Adjust this step</span>, then <span class="ui">Preview final result</span> and <span class="ui">Keep revision</span>.</li></ol></div><p class="tip"><strong>In a hurry?</strong> <span class="ui">⚡ One click</span>, then « Or apply the loaded pipeline as it is »: every step in one go.</p><figure class="compare" style="--ratio: 1600 / 1000">
+      <img src="assets/tutorial-m13-result.jpg" alt="After the nine steps" loading="lazy">
+      <img class="compare-top" src="assets/tutorial-m13-before.jpg" alt="The stack, as it opens" loading="lazy">
+      <span class="tag left">The stack, as it opens</span><span class="tag right">After the nine steps</span>
+      <span class="handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="The stack, as it opens / After the nine steps">
+      <figcaption>Slide to compare: the stack as COSMO shows it on opening, and the image once every step of the pipeline is applied. Same framing, full resolution.</figcaption>
+    </figure></section>
+  <section class="step whole" id="step-5"><div class="step-copy"><div class="num">05</div><h2>Export</h2><p><span class="ui">File</span> › <span class="ui">Export…</span> writes the image.</p></div><div class="next-cards"><div><strong>16-bit TIFF</strong>to go on in another program</div><div><strong>JPEG or PNG</strong>to share</div><div><strong>Your recipe</strong><span class="ui">Pipeline</span> › <span class="ui">Save as new pipeline…</span> keeps your version for your own clusters</div></div><p class="tip"><strong>Next:</strong> the <span class="ui">Star clusters</span> card of <span class="ui">⚡ One click</span> runs the same recipe on any cluster.</p></section>
+  <div class="actions"><a class="button ghost" href="tutorials.html">← All tutorials</a><a class="button ghost" href="guide.html">Getting started</a></div>
 </main>
 <footer class="site-footer">
   <a class="brand" href="index.html"><img src="assets/logo-128.png" alt="" width="40" height="40"><span>COSMO</span></a>
@@ -82,7 +71,7 @@
   </nav>
   <small>© 2026 COSMO</small>
 </footer>
-<script src="app.js?v=20261129a"></script>
+<script src="app.js?v=20261206a"></script>
 <!-- mesure d'audience : GoatCounter, sans cookie ; les statistiques ne sont visibles que du proprietaire -->
 <script data-goatcounter="https://cosmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

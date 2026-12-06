@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07080c">
   <meta name="description" content="Téléchargez 55 poses de l&#x27;amas globulaire M 13 prises au Seestar S50 Pro et un pipeline COSMO tout prêt, puis empilez-les et traitez-les étape par étape.">
-  <title>Tutoriel — COSMO</title>
+  <title>M 13, des poses à l'image — COSMO</title>
   <link rel="icon" href="../assets/logo-64.png">
   <link rel="alternate" hreflang="en" href="../tutorial-m13.html">
-  <link rel="stylesheet" href="../style.css?v=20261129a">
+  <link rel="stylesheet" href="../style.css?v=20261206a">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
   <nav id="menu" aria-label="Navigation principale">
     <a href="index.html#logiciel">Fonctions</a>
     <a href="index.html#galerie">Galerie</a>
-    <a href="guide.html">Guide</a>
+    <a href="tutorials.html">Tutoriels</a>
     <a href="changelog.html">Nouveautés</a>
     <a class="nav-social" href="https://www.facebook.com/profile.php?id=61596157228182" rel="noopener" title="Facebook" aria-label="Facebook" data-goatcounter-click="follow-facebook-header"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4V14h2.8v8z"/></svg><span>Facebook</span></a>
     <a class="nav-support" href="https://ko-fi.com/cosmoastro" rel="noopener" data-donate data-goatcounter-click="support-kofi"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Soutenir</a>
@@ -32,42 +32,31 @@
     <a class="lang" href="../tutorial-m13.html" hreflang="en" lang="en">English</a>
   </nav>
 </header>
-<main class="doc" id="content">
-  <p class="eyebrow">Tutoriel</p>
-  <h1>M 13, des poses à l'image</h1>
-  <p class="lead">Un vrai jeu de données et un traitement tout prêt : 55 poses de l'amas globulaire M 13 prises au Seestar S50 Pro, et le pipeline COSMO qui en fait une image. Chaque étape ci-dessous est celle que vous verrez à l'écran.</p>
-  <div class="actions"><a class="button primary" href="https://github.com/yonafunu/cosmo-darkroom/releases/download/data-m13/M13_Seestar_S50Pro.zip" data-goatcounter-click="tutorial-m13-data">Télécharger le jeu de données · 740 Mo</a></div>
-
-  <h2><span>01</span> Télécharger les données</h2>
-  <p>L'archive (740 Mo) contient :</p>
-  <ol><li><code>M13_Seestar_S50Pro/</code> : 55 poses de 30 s, filtre IR-cut, telles que le Seestar les enregistre (FITS, capteur couleur). Elles sont calibrées dans la caméra : ni darks, ni flats, ni offsets à ajouter.</li><li><code>M13-tutorial.cosmopipe</code> : le pipeline utilisé plus bas.</li></ol>
-  <p>Décompressez-la où vous voulez. Dans les en-têtes FITS, les coordonnées du lieu ont été retirées ; les pixels sont inchangés.</p>
-  <p>Les données sont sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" rel="license noopener">CC BY-NC 4.0</a> : vous pouvez les utiliser, les partager, les modifier et publier ce que vous en tirez, en créditant <em>Données : COSMO — cosmo-astro.com, CC BY-NC 4.0</em>. Pas d'utilisation commerciale.</p>
-
-  <h2><span>02</span> Empiler</h2>
-  <p>Dans COSMO, <strong>Fichier › Empiler des poses…</strong>, puis <strong>Choisir un dossier…</strong> et sélectionnez <code>M13_Seestar_S50Pro</code>. COSMO lit les en-têtes : une caméra couleur, 55 × 30 s, une nuit, calibrées dans la caméra.</p>
-  <p><strong>Analyser les 55 poses</strong> mesure la netteté et la transparence de chaque pose, puis les aligne. Le centre montre alors chaque pose en petite image, avec ce qu'elle est devenue écrit dessus.</p>
-  <figure><img src="../assets/tutorial-m13-selection-fr.jpg" alt="La fenêtre Empiler à l'étape Sélection : chaque pose en petite image, celles écartées étiquetées" width="1440" height="900" loading="lazy"><figcaption>L'étape Sélection sur ce jeu de données.</figcaption></figure>
-  <p>Cette nuit-là, COSMO écarte 29 poses : les 11 premières, prises alors que le ciel était encore clair après le coucher du Soleil, et 18 qu'il mesure voilées (leur transparence est trop basse). L'encadré au-dessus du choix le dit. Si une pose écartée vous paraît bonne, un clic droit la garde.</p>
-  <p><strong>Empiler les 26 poses</strong>, puis <strong>Ouvrir dans COSMO ↗</strong>. La pile est enregistrée en FITS dans le dossier des poses.</p>
-
-  <h2><span>03</span> Importer le pipeline</h2>
-  <p><strong>Pipeline › Importer un pipeline…</strong> et choisissez <code>M13-tutorial.cosmopipe</code>. Ses étapes prennent place à gauche, dans l'ordre :</p>
-  <ol><li><strong>Crop</strong> : le cadre à garder, sans les bords irréguliers de la pile.</li><li><strong>Background</strong> : retire le gradient et neutralise le ciel.</li><li><strong>Sharpen</strong> et <strong>Denoise</strong> : sur l'image linéaire, avant l'étirement.</li><li><strong>Stretch</strong> : arcsinh, qui garde la couleur des étoiles.</li><li><strong>Separate stars</strong>, puis <strong>Star colours</strong> sur les étoiles seules.</li><li><strong>Recombine</strong> remet les étoiles, et <strong>Curves</strong> règle le contraste.</li></ol>
-  <figure><img src="../assets/tutorial-m13-pipeline-fr.jpg" alt="La fenêtre de COSMO avec la pile de M 13 et les étapes du pipeline importé à gauche" width="1600" height="960" loading="lazy"></figure>
-
-  <h2><span>04</span> Appliquer les étapes</h2>
-  <p>Commencez par <strong>Crop</strong> : la pile a une bande le long de son bord haut et des côtés irréguliers. Glissez le cadre à l'intérieur sur l'image, ou cliquez <strong>Rogner les bords</strong> 5 %, puis <strong>Appliquer</strong>.</p>
-  <p>Cliquez ensuite l'étape suivante : ses réglages s'ouvrent à droite. <strong>Aperçu</strong> montre le résultat, <strong>Appliquer</strong> le garde et sélectionne l'étape d'après. Aller une étape à la fois montre ce que fait chacune.</p>
-  <p>Pour les appliquer toutes d'un coup : <strong>⚡ One click</strong>, puis <strong>Ou appliquer le pipeline chargé tel quel</strong>.</p>
-  <figure><img src="../assets/tutorial-m13-result.jpg" alt="M 13 traité par le pipeline : l'amas globulaire résolu jusqu'au cœur, parmi les étoiles du champ" width="1600" height="1000" loading="lazy"><figcaption>Toutes les étapes appliquées avec les réglages du pipeline : un détail de l'image exportée, en pleine résolution.</figcaption></figure>
-  <p>Chaque étape peut ensuite se régler autrement : sélectionnez-la, <strong>Modifier cette étape</strong>, changez ses réglages ; <strong>Aperçu final</strong> recalcule les étapes qui suivent, avec leurs réglages, et <strong>Garder la modification</strong> la conserve.</p>
-
-  <h2><span>05</span> Exporter</h2>
-  <p><strong>Fichier › Exporter…</strong> écrit l'image : TIFF 16 bits pour continuer ailleurs, JPEG ou PNG pour partager. <strong>Pipeline › Enregistrer comme nouveau pipeline…</strong> garde votre version de la recette pour vos propres amas.</p>
-  <p>La carte <strong>Amas d'étoiles</strong> de <strong>⚡ One click</strong> applique la même recette à n'importe quel amas ; elle passe par GraXpert pour le fond quand GraXpert est installé.</p>
-
-  <div class="actions"><a class="button ghost" href="guide.html">Guide de démarrage</a></div>
+<main class="tuto" id="content">
+  <section class="tuto-hero">
+    <div>
+      <p class="eyebrow pink">Tutoriel · amas globulaire</p>
+      <h1>M 13, des poses à l'image</h1>
+      <p class="lead">De vraies poses et un pipeline tout prêt. Suivez les cinq étapes : ce qui est montré ici, vous le verrez à l'écran.</p>
+      <div class="chips"><span>Seestar S50 Pro</span><span>55 poses × 30 s</span><span>Filtre IR-cut</span><span>Pipeline fourni</span></div>
+      <div class="get-data"><a class="button primary" href="https://github.com/yonafunu/cosmo-darkroom/releases/download/data-m13/M13_Seestar_S50Pro.zip" data-goatcounter-click="tutorial-m13-data">Télécharger les données · 740 Mo</a><small>Licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" rel="license noopener">CC BY-NC 4.0</a> · créditer « Données : COSMO — cosmo-astro.com »</small></div>
+    </div>
+    <figure><img src="../assets/tutorial-m13-result.jpg" alt="Le résultat de ce tutoriel (détail)" width="1600" height="1000"><figcaption>Le résultat de ce tutoriel (détail)</figcaption></figure>
+  </section>
+  <ol class="stepper"><li><a href="#step-1"><b>1</b>Télécharger</a></li><li><a href="#step-2"><b>2</b>Empiler</a></li><li><a href="#step-3"><b>3</b>Importer le pipeline</a></li><li><a href="#step-4"><b>4</b>Appliquer les étapes</a></li><li><a href="#step-5"><b>5</b>Exporter</a></li></ol>
+  <section class="step" id="step-1"><div class="step-copy"><div class="num">01</div><h2>Télécharger les données</h2><p>Tout est dans une archive. Décompressez-la où vous voulez.</p><ol class="do"><li>Les poses sont calibrées dans la caméra : ni darks, ni flats, ni offsets à ajouter.</li><li>Dans les en-têtes FITS, les coordonnées du lieu ont été retirées ; les pixels sont inchangés.</li></ol></div><figure><div class="files"><div class="zip"><i>🗜</i>M13_Seestar_S50Pro.zip<span>740 Mo</span></div><ul><li><i>📁</i><code>M13_Seestar_S50Pro/</code><small>55 poses de 30 s, telles que le Seestar les enregistre</small></li><li><i>⚙</i><code>M13-tutorial.cosmopipe</code><small>le pipeline de ce tutoriel</small></li><li><i>📄</i><code>README.txt</code><small>contenu et licence</small></li></ul></div></figure></section>
+  <section class="step flip" id="step-2"><div class="step-copy"><div class="num">02</div><h2>Empiler</h2><p>COSMO mesure chaque pose, écarte les mauvaises, aligne et empile les autres.</p><ol class="do"><li><span class="ui">Fichier</span> › <span class="ui">Empiler des poses…</span>, puis <span class="ui">Choisir un dossier…</span> et sélectionnez le dossier <code>M13_Seestar_S50Pro</code>.</li><li><span class="ui">Analyser les 55 poses</span> : chaque pose apparaît en petite image, avec ce qu'elle est devenue écrit dessus.</li><li><span class="ui">Empiler les 26 poses</span>, puis <span class="ui">Ouvrir dans COSMO ↗</span>.</li></ol><div class="tally"><p class="flow-key">Cette nuit-là, COSMO garde 26 des 55 poses :</p><div class="bar"><span class="bright" style="width:20.00%"></span><span class="cloudy" style="width:32.73%"></span><span class="kept" style="width:47.27%"></span></div><dl><div><dt class="kept"></dt><dd><b>26</b> empilées</dd></div><div><dt class="cloudy"></dt><dd><b>18</b> voilées (transparence trop basse)</dd></div><div><dt class="bright"></dt><dd><b>11</b> ciel encore clair, juste après le coucher du Soleil</dd></div></dl></div><p class="tip"><strong>Une pose écartée vous paraît bonne ?</strong> Un clic droit la garde.</p></div><figure><img src="../assets/tutorial-m13-selection-fr.jpg" alt="L'étape Sélection sur ce jeu de données." width="1440" height="900" loading="lazy"><figcaption>L'étape Sélection sur ce jeu de données.</figcaption></figure></section>
+  <section class="step" id="step-3"><div class="step-copy"><div class="num">03</div><h2>Importer le pipeline</h2><p>Les neuf étapes de la recette prennent place à gauche, dans l'ordre.</p><ol class="do"><li><span class="ui">Pipeline</span> › <span class="ui">Importer un pipeline…</span> et choisissez <code>M13-tutorial.cosmopipe</code>.</li></ol><div class="flow"><span class="lin">Crop</span><i>›</i><span class="lin">Background</span><i>›</i><span class="lin">Sharpen</span><i>›</i><span class="lin">Denoise</span><i>›</i><span class="lin">Stretch</span><i>›</i><span class="str">Separate stars</span><i>›</i><span class="str">Star colours</span><i>›</i><span class="str">Recombine</span><i>›</i><span class="str">Curves</span></div><p class="flow-key"><b class="b">Bleu</b> : sur l'image linéaire · <b class="p">rose</b> : après l'étirement</p></div><figure><img src="../assets/tutorial-m13-pipeline-fr.jpg" alt="La pile ouverte dans COSMO, les étapes du pipeline à gauche." width="1600" height="960" loading="lazy"><figcaption>La pile ouverte dans COSMO, les étapes du pipeline à gauche.</figcaption></figure></section>
+  <section class="step whole" id="step-4"><div class="step-copy"><div class="num">04</div><h2>Appliquer les étapes</h2><p>Une étape à la fois, pour voir ce que fait chacune.</p><ol class="do"><li>Commencez par <span class="ui">Crop</span> : cliquez <span class="ui">Rogner les bords</span> 5 % pour couper les bords irréguliers de la pile, puis <span class="ui">Appliquer</span>.</li><li>Cliquez l'étape suivante : <span class="ui">Aperçu</span> montre son effet, <span class="ui">Appliquer</span> la garde et sélectionne la suivante.</li><li>Pour changer une étape appliquée : <span class="ui">Modifier cette étape</span>, puis <span class="ui">Aperçu final</span> et <span class="ui">Garder la modification</span>.</li></ol></div><p class="tip"><strong>Pressé ?</strong> <span class="ui">⚡ One click</span>, puis « Ou appliquer le pipeline chargé tel quel » : toutes les étapes d'un coup.</p><figure class="compare" style="--ratio: 1600 / 1000">
+      <img src="../assets/tutorial-m13-result.jpg" alt="Après les neuf étapes" loading="lazy">
+      <img class="compare-top" src="../assets/tutorial-m13-before.jpg" alt="La pile, à l'ouverture" loading="lazy">
+      <span class="tag left">La pile, à l'ouverture</span><span class="tag right">Après les neuf étapes</span>
+      <span class="handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="La pile, à l'ouverture / Après les neuf étapes">
+      <figcaption>Glissez pour comparer : la pile telle que COSMO la montre à l'ouverture, et l'image une fois toutes les étapes du pipeline appliquées. Même cadrage, pleine résolution.</figcaption>
+    </figure></section>
+  <section class="step whole" id="step-5"><div class="step-copy"><div class="num">05</div><h2>Exporter</h2><p><span class="ui">Fichier</span> › <span class="ui">Exporter…</span> écrit l'image.</p></div><div class="next-cards"><div><strong>TIFF 16 bits</strong>pour continuer dans un autre logiciel</div><div><strong>JPEG ou PNG</strong>pour partager</div><div><strong>Votre recette</strong><span class="ui">Pipeline</span> › <span class="ui">Enregistrer comme nouveau pipeline…</span> garde votre version pour vos propres amas</div></div><p class="tip"><strong>Ensuite :</strong> la carte <span class="ui">Amas d'étoiles</span> de <span class="ui">⚡ One click</span> applique la même recette à n'importe quel amas.</p></section>
+  <div class="actions"><a class="button ghost" href="tutorials.html">← Tous les tutoriels</a><a class="button ghost" href="guide.html">Guide de démarrage</a></div>
 </main>
 <footer class="site-footer">
   <a class="brand" href="index.html"><img src="../assets/logo-128.png" alt="" width="40" height="40"><span>COSMO</span></a>
@@ -82,7 +71,7 @@
   </nav>
   <small>© 2026 COSMO</small>
 </footer>
-<script src="../app.js?v=20261129a"></script>
+<script src="../app.js?v=20261206a"></script>
 <!-- mesure d'audience : GoatCounter, sans cookie ; les statistiques ne sont visibles que du proprietaire -->
 <script data-goatcounter="https://cosmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
