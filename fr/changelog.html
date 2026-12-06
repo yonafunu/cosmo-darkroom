@@ -8,7 +8,7 @@
   <title>Nouveautés — COSMO</title>
   <link rel="icon" href="../assets/logo-64.png">
   <link rel="alternate" hreflang="en" href="../changelog.html">
-  <link rel="stylesheet" href="../style.css?v=20261206a">
+  <link rel="stylesheet" href="../style.css?v=20261206b">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -37,6 +37,17 @@
   <h1>Nouveautés</h1>
   <p class="lead">Ce qui change d'une version de COSMO à la suivante.</p>
   <section class="release">
+    <h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 décembre 2026</time></h2>
+    <p class="release-headline">La fenêtre d'empilement montre chaque pose, dit pourquoi elle est écartée, et trouve vos masters dans une bibliothèque</p>
+    <ul>
+      <li><strong>Stack</strong> : à l'étape Sélection, chaque pose est une petite image où est écrit ce qu'elle est devenue : empilée, non retenue, ou écartée avec sa raison (voilée, floue, hors cible, non alignable), la référence marquée. Un clic choisit des poses, un clic droit les garde ou les écarte, là ou dans <strong>Toutes les poses (tableau)</strong>. L'encadré au-dessus dit combien de poses COSMO a écartées et pourquoi, avec un bouton qui ouvre <strong>Alignement avancé</strong> sur la limite en cause ; les mesures, le tableau et Alignement avancé se replient sous <strong>Détails</strong>. Un nouveau tutoriel sur le site, <em>Empiler, pas à pas</em>, en fait le tour.</li>
+      <li><strong>Stack</strong> a une bibliothèque de calibration : choisissez une fois, en bas de Calibration, le dossier où vous gardez vos masters. Pour toute sorte qui manque aux poses, COSMO y prend le master de leur caméra, de leur gain, de leur température de capteur (à 3 °C près), de leur durée de pose et de leur filtre, et l'indique sur chaque ligne, ou pourquoi aucun ne convient (une autre caméra, une autre température…). Un dossier de darks, d'offsets et de flats à côté des poses est trouvé quel que soit son nom, et chaque ligne dit où ses poses ont été trouvées.</li>
+      <li><strong>Stack</strong> sur plusieurs nuits : la transparence d'une pose se juge par rapport à une pose typique de la séance, si bien qu'une bonne nuit n'est plus écartée parce qu'une autre était excellente ; chaque pose compte selon son bruit, les plus voilées comptant moins ; une pose cadrée à part des autres (un Seestar recentré à l'aube) ne devient plus la référence. Les bords d'une pile que seules certaines poses atteignent (un retournement au méridien, une dérive dans la nuit) ne portent plus de bande d'une autre couleur. Une pile de plusieurs durées de pose (HDR) s'affiche comme le Stretch la montrera, cœurs d'étoiles compris.</li>
+      <li><strong>SHO</strong> avec une caméra couleur derrière deux filtres bi-bande (Hα + OIII et SII + OIII) : <strong>Empiler tous les filtres</strong> empile chaque filtre, aligne les deux piles et les ouvre comme couches HO et SO du <strong>SHO mix</strong> ; <strong>Open LRGB / SHO</strong> reconnaît aussi les fichiers nommés « Hydrogen-alpha », « Oxygen III » ou « Sulphur II ». <strong>SHO mix</strong> a une quatrième palette, <strong>Libre</strong>, avec un curseur de couleur par raie ; son onglet Raies dessine d'où vient chaque raie et la couleur qu'elle prend, et le gros bouton passe à l'onglet suivant.</li>
+      <li><strong>My sky</strong> devient un carnet d'observation : un objet vu à l'oculaire, ou photographié avec une image que COSMO ne sait pas placer, se coche à la main (<strong>Marquer comme observé…</strong>), avec la nuit, une note et une image ; sa coche est bleue et compte dans chaque liste. <strong>Sharpen</strong> (COSMOSharp AI) : les étoiles brillantes et larges ne sont plus posées dans un carré arrondi au bord sombre. Dans <strong>Background</strong>, le modèle de gradient de COSMO s'appelle désormais <strong>COSMOBack</strong>, comme COSMOSharp et COSMOStars.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.14.1</span> <time datetime="2026-12-04">4 décembre 2026</time></h2>
     <ul>
       <li><strong>Stack</strong> garde la pile dans le dossier que vous ouvrez, que les poses y soient à même ou dans Light, des nuits ou des filtres : <strong>Export</strong> propose ce dossier ; un dossier nommé Light, ou le dossier « _sub » d'un Seestar, la garde à côté. Des poses sans filtre ne donnent plus à la pile un nom avec « ___ ».</li>
@@ -46,8 +57,8 @@
       <li><strong>Separate stars</strong> et <strong>Stars</strong> (StarXTerminator, COSMOStars) : une nouvelle option, <em>Combler les trous noirs autour de quelques étoiles</em>, pour les quelques étoiles qui laissent un trou noir dans l'image sans étoiles — BlurXTerminator qui resserre une étoile entourée d'un anneau, que la réduction ou le retrait des étoiles découvre ensuite. Chaque trou est comblé au niveau de la nébuleuse autour, seulement là où était l'étoile ; une étoile posée sur une bande ou un filament sombre le garde. Décochée par défaut : sur un champ plein de filaments, un vide sombre entre deux d'entre eux peut être pris pour un trou.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 novembre 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 novembre 2026</time></h2></summary>
     <p class="release-headline">Mon ciel : toutes vos images sur le ciel, comme dans un planétarium</p>
     <ul>
       <li><strong>Mon ciel</strong> (nouveau, Ctrl+K) : le ciel entier avec vos images posées à leur place, et les objets <strong>Messier</strong>, <strong>Caldwell</strong>, <strong>NGC</strong> et <strong>IC</strong> en un album qui se remplit au fil de vos photos, chacun avec une vignette découpée dans votre propre image. Sa fiche rouvre l'image. On peut en ajouter d'autres : elles sont reconnues par leurs seules étoiles, sur votre ordinateur.</li>
@@ -56,7 +67,7 @@
       <li><strong>Fenêtre</strong> : un nouveau logo et de nouvelles icônes. <strong>Apply Crop</strong> et <strong>Open in COSMO</strong> répondent au clic immédiatement. <strong>Export</strong> propose le dossier de l'image en cours. Une étape Nebula ou Stars sautée ne bloque plus après Recombine, et la vérification de licence RC-Astro dit ce que l'outil a répondu.</li>
     </ul>
     <figure class="release-figure"><img src="../assets/release-0.14-mysky-fr.jpg" alt="Mon ciel : des piles Seestar posées à leur place sur le ciel, et les objets Messier photographiés, chacun avec une vignette de son image." loading="lazy"><figcaption>Mon ciel : des piles Seestar posées à leur place sur le ciel, et les objets Messier photographiés, chacun avec une vignette de son image.</figcaption></figure>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.13.0</span> <time datetime="2026-11-23">23 novembre 2026</time></h2></summary>
     <p class="release-headline">Un catalogue d'étoiles sur votre ordinateur : les champs sont reconnus partout dans le ciel, sans attendre les serveurs de Gaia</p>
@@ -264,7 +275,7 @@
   </nav>
   <small>© 2026 COSMO</small>
 </footer>
-<script src="../app.js?v=20261206a"></script>
+<script src="../app.js?v=20261206b"></script>
 <!-- mesure d'audience : GoatCounter, sans cookie ; les statistiques ne sont visibles que du proprietaire -->
 <script data-goatcounter="https://cosmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -604,7 +604,7 @@ a.tile:hover { border-color: rgba(138, 180, 248, 0.45); transform: translateY(-2
 .learn { width: var(--wrap); margin: 0 auto; padding: 140px 0 0; }
 .learn h1 { font-size: clamp(38px, 6vw, 68px); }
 .learn .lead { max-width: 720px; }
-.learn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
+.learn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
 .learn-grid .tile .swap { height: 210px; }
 .learn-grid .tile.wide .swap { height: auto; }
 .tile .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
@@ -688,9 +688,39 @@ a.tile:hover { border-color: rgba(138, 180, 248, 0.45); transform: translateY(-2
 .next-cards strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 16px; }
 .tuto .actions { margin-top: 64px; }
 
+/* tutoriel de l'empilement */
+.stepper.seven { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.stepper.seven a { padding: 10px 10px; gap: 8px; font-size: 13.5px; }
+.stepper.seven b { width: 26px; height: 26px; font-size: 13px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px; align-items: start; }
+.pair figure { margin: 0; }
+.pair img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+.pair figcaption { font-size: 14px; }
+.next-cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.measures { display: grid; gap: 10px; margin-top: 18px; }
+.measures div { padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 12px; background: rgba(255, 255, 255, 0.025); }
+.measures strong { display: block; font-size: 15px; }
+.measures span { color: var(--soft); font-size: 14.5px; }
+.tags { display: grid; gap: 8px; margin: 18px 0 0; }
+.tags div { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; }
+.tags dt { justify-self: start; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #111; white-space: nowrap; }
+.tags dt.danger { background: #e05a5f; }
+.tags dt.accent { background: #5ac8fa; }
+.tags dt.muted { background: #8a8d96; }
+.tags dd { margin: 0; color: var(--soft); font-size: 14.5px; }
+.step figure.narrow { justify-self: center; max-width: 440px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; align-items: start; }
+.ways div { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--deep); color: var(--soft); font-size: 15px; }
+.ways img { width: 100%; height: 230px; object-fit: contain; background: #1c1c1f; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 6px; }
+.ways strong { color: var(--text); font-size: 16.5px; }
+
 @media (max-width: 900px) {
   .tuto-hero, .step { grid-template-columns: 1fr; }
   .step.flip > .step-copy { order: 0; }
   .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .next-cards { grid-template-columns: 1fr; }
+  .stepper.seven { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair, .next-cards.two { grid-template-columns: 1fr; }
+  .ways { grid-template-columns: 1fr; }
+  .tags div { grid-template-columns: 1fr; gap: 2px; }
 }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07080c">
+  <meta name="description" content="The COSMO Stack window on 55 real subs of M 13: what the analysis measures, why a sub is set aside, how to change COSMO&#x27;s choice, then stack.">
+  <title>Stacking, step by step — COSMO</title>
+  <link rel="icon" href="assets/logo-64.png">
+  <link rel="alternate" hreflang="fr" href="fr/tutorial-stacking.html">
+  <link rel="stylesheet" href="style.css?v=20261206b">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header scrolled">
+  <a class="brand" href="index.html" aria-label="COSMO, home">
+    <img src="assets/logo-128.png" alt="" width="40" height="40">
+    <span>COSMO</span>
+  </a>
+  <button class="menu-toggle" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav id="menu" aria-label="Main navigation">
+    <a href="index.html#software">Features</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="tutorials.html">Tutorials</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="nav-social" href="https://www.facebook.com/profile.php?id=61596157228182" rel="noopener" title="Facebook" aria-label="Facebook" data-goatcounter-click="follow-facebook-header"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4V14h2.8v8z"/></svg><span>Facebook</span></a>
+    <a class="nav-support" href="https://ko-fi.com/cosmoastro" rel="noopener" data-donate data-goatcounter-click="support-kofi"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Support</a>
+    <a class="nav-cta" href="index.html#download">Download</a>
+    <a class="lang" href="fr/tutorial-stacking.html" hreflang="fr" lang="fr">Français</a>
+  </nav>
+</header>
+<main class="tuto" id="content">
+  <section class="tuto-hero">
+    <div>
+      <p class="eyebrow pink">Tutorial · stacking</p>
+      <h1>Stacking, step by step</h1>
+      <p class="lead">The Stack window on the 55 subs of the M 13 tutorial: what the analysis measures, why a sub is set aside, and how to change COSMO's choice.</p>
+      <div class="chips"><span>Data of the M 13 tutorial</span><span>55 subs</span><span>7 steps</span><span>Calibration on M 74</span></div>
+      <div class="get-data"><a class="button primary" href="https://github.com/yonafunu/cosmo-darkroom/releases/download/data-m13/M13_Seestar_S50Pro.zip" data-goatcounter-click="tutorial-stacking-data">Download the data · 740 MB</a><small>The same as the M 13 tutorial: already downloaded? Keep them. · Licence <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener">CC BY-NC 4.0</a></small></div>
+    </div>
+    <figure><img src="assets/tutorial-stack-selection-en.jpg" alt="The Selection step on these subs" width="1600" height="1000"><figcaption>The Selection step on these subs</figcaption></figure>
+  </section>
+  <ol class="stepper seven"><li><a href="#step-1"><b>1</b>Open the subs</a></li><li><a href="#step-2"><b>2</b>Analyse</a></li><li><a href="#step-3"><b>3</b>Read the sheet</a></li><li><a href="#step-4"><b>4</b>Keep or set aside</a></li><li><a href="#step-5"><b>5</b>Stack</a></li><li><a href="#step-6"><b>6</b>Calibration</a></li><li><a href="#step-7"><b>7</b>Your own subs</a></li></ol>
+  <section class="step" id="step-1"><div class="step-copy"><div class="num">01</div><h2>Open the subs</h2><p>The window goes from the subs to the stack in five steps, listed on the left. The big blue button at the bottom right always does the next one.</p><ol class="do"><li><span class="ui">File</span> › <span class="ui">Stack sub-exposures…</span>, then <span class="ui">Choose a folder…</span> and pick the <code>M13_Seestar_S50Pro</code> folder.</li><li>COSMO looks for darks, bias and flats in the folder, its subfolders and beside it. The Seestar calibrates in the camera: the <span class="ui">Calibration</span> line is already ticked.</li><li>Another night? Drop its folder into the window: one night, one folder.</li></ol></div><figure><img src="assets/tutorial-stack-folder-en.jpg" alt="The subs found: one night, 55 subs of 30 s." width="1600" height="1000" loading="lazy"><figcaption>The subs found: one night, 55 subs of 30 s.</figcaption></figure></section>
+  <section class="step flip" id="step-2"><div class="step-copy"><div class="num">02</div><h2>Analyse</h2><p><span class="ui">Analyse the 55 subs</span>: COSMO measures every sub, then aligns it on the best one, the reference.</p><div class="measures"><div><strong>Sharpness: FWHM</strong><span>The width of the stars, in pixels. Smaller is sharper.</span></div><div><strong>Stars found</strong><span>Fewer than the others: haze, a cloud or a bright sky.</span></div><div><strong>Transparency</strong><span>1 = a typical sub of the night. Too low, and the sub is set aside.</span></div></div><p class="flow-key">One dot per sub, in the order of the night. A sub that cannot be aligned on the reference is set aside too.</p></div><figure><img src="assets/tutorial-stack-analysis-en.jpg" alt="Halfway through the analysis." width="1600" height="1000" loading="lazy"><figcaption>Halfway through the analysis.</figcaption></figure></section>
+  <section class="step" id="step-3"><div class="step-copy"><div class="num">03</div><h2>Read the sheet</h2><p>Each sub becomes a small picture, in the order of the night, with what became of it written on it. No word: it is stacked.</p><dl class="tags"><div><dt class="danger">cloudy</dt><dd>its transparency is too low</dd></div><div><dt class="danger">bright sky</dt><dd>its sky is much brighter than the others' (twilight, the Moon)</dd></div><div><dt class="danger">blurred · off target · could not align</dt><dd>the other reasons</dd></div><div><dt class="accent">reference</dt><dd>the sub every other one is aligned on</dd></div><div><dt class="muted">not kept</dt><dd>left out by the share you choose (step 4)</dd></div><div><dt class="accent">kept by hand</dt><dd>your choice, over COSMO's</dd></div></dl><div class="tally"><p class="flow-key">On this night, COSMO keeps 26 of the 55 subs:</p><div class="bar"><span class="bright" style="width:20.00%"></span><span class="cloudy" style="width:32.73%"></span><span class="kept" style="width:47.27%"></span></div><dl><div><dt class="kept"></dt><dd><b>26</b> stacked</dd></div><div><dt class="cloudy"></dt><dd><b>18</b> cloudy</dd></div><div><dt class="bright"></dt><dd><b>11</b> bright sky, just after sunset</dd></div></dl></div><p class="flow-key">The box at the top right says it in one sentence, with two buttons: <span class="ui">Loosen the limits ›</span> and <span class="ui">See them in the table</span>.</p></div><figure class="narrow"><img src="assets/tutorial-stack-advice-en.jpg" alt="What COSMO set aside, and why." width="732" height="760" loading="lazy"><figcaption>What COSMO set aside, and why.</figcaption></figure></section>
+  <section class="step whole" id="step-4"><div class="step-copy"><div class="num">04</div><h2>Keep or set aside</h2><p>COSMO's sorting is a proposal. Three ways to change it:</p></div><div class="ways"><div><img src="assets/tutorial-stack-menu-en.jpg" alt="Right-click a sub" width="800" height="500" loading="lazy"><strong>Right-click a sub</strong><span><span class="ui">Keep this sub</span>, <span class="ui">Set this sub aside</span> or <span class="ui">Let COSMO decide</span>. Here sub no. 34, hazy but with its stars, is kept: 27 subs instead of 26.</span></div><div><img src="assets/tutorial-stack-limits-en.jpg" alt="Loosen the limits" width="732" height="820" loading="lazy"><strong>Loosen the limits</strong><span><span class="ui">Loosen the limits ›</span> opens <span class="ui">Advanced alignment</span> on the slider behind the subs set aside, in blue: here <span class="ui">Transparency</span>, 50%. Move it, and the subs are sorted again in a few seconds.</span></div><div><img src="assets/tutorial-stack-share-en.jpg" alt="Keep only the best" width="732" height="284" loading="lazy"><strong>Keep only the best</strong><span><span class="ui">All</span>, 90%, 75%, 50% or the share you want. The line below says what it changes: here 75% makes the stars 0.02 px finer, but the signal/noise 12% lower.</span></div></div><p class="tip"><strong>Not sure?</strong> Keep <span class="ui">All</span>: each sub counts in the stack by its noise, so a hazier sub counts less instead of spoiling it.</p></section>
+  <section class="step flip" id="step-5"><div class="step-copy"><div class="num">05</div><h2>Stack</h2><p><span class="ui">Stack the 27 subs</span>: the stack appears in the centre.</p><ol class="do"><li>It is saved beside the subs, as <code>M_13_IRCUT_55subs_astrostack.fits</code>.</li><li><span class="ui">Linked</span> keeps the sensor's balance (Hα stays red), <span class="ui">Unlinked</span> stretches each channel on its own. The choice follows the stack into COSMO.</li><li><span class="ui">Open in COSMO ↗</span>: the stack opens in the main window, ready to process.</li></ol><p class="tip"><strong>The bright bands along two edges</strong> are where fewer subs overlap: the Seestar's field turns and drifts during the night. <span class="ui">Crop</span> cuts them off first.</p></div><figure><img src="assets/tutorial-stack-stacked-en.jpg" alt="The stack of the 27 subs, saved." width="1600" height="1000" loading="lazy"><figcaption>The stack of the 27 subs, saved.</figcaption></figure></section>
+  <section class="step whole" id="step-6"><div class="step-copy"><div class="num">06</div><h2>Calibration</h2><p>The Seestar calibrates in the camera. To see darks and flats at work, the Moana project publishes M 74: 172 subs of a mono camera (120 s in red, green and blue, 300 s in Hα), with the master darks and flats.</p><ol class="do"><li>On the <a href="https://erellaz.com/moana/open-datasets/m74-a-face-on-spiral-galaxy/" rel="noopener">M 74 page of the Moana project</a>, download m74.zip and Calibration_Masters_G90.zip, then unzip them side by side: <code>M74/</code> and <code>Masters/</code>.</li><li><span class="ui">File</span> › <span class="ui">Stack sub-exposures…</span>, <span class="ui">Choose a folder…</span> and pick <code>M74/</code>: the <span class="ui">Darks</span> and <span class="ui">Flats</span> lines say where they were found.</li><li>Each filter takes its own flat, each exposure its dark: the blue subs the blue flat and the 120 s dark, the Hα subs the Hα flat and the 300 s dark. <span class="ui">Stack all filters</span> stacks the four.</li></ol></div><div class="pair"><figure><img src="assets/tutorial-stack-calib-beside-en.jpg" alt="" width="712" height="580" loading="lazy"><figcaption><code>Masters/</code> beside <code>M74/</code>: found, and said</figcaption></figure><figure><img src="assets/tutorial-stack-calib-library-en.jpg" alt="" width="712" height="595" loading="lazy"><figcaption>The same masters, put in your library</figcaption></figure></div><p class="tip"><strong>Your masters in one place:</strong> at the bottom of <span class="ui">Calibration</span>, <span class="ui">Choose a folder…</span> makes that folder your library. For any kind the subs lack, COSMO takes the master of the same camera, gain, temperature (within 3 °C), exposure and filter, and says « from your library ».</p><p class="flow-key">M 74 data: <a href="https://erellaz.com/moana/open-datasets/m74-a-face-on-spiral-galaxy/" rel="noopener">Moana Project</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</p></section>
+  <section class="step whole" id="step-7"><div class="step-copy"><div class="num">07</div><h2>Your own subs</h2><p>What these subs do not show:</p></div><div class="next-cards two"><div><strong>Several nights</strong>Drop each night's folder into the window. Transparency is judged against a typical sub of the whole session: a good night is not set aside because another was excellent.</div><div><strong>Several exposure lengths</strong>Long and short subs of one target make one HDR stack: the short ones give back the star cores the long ones saturate.</div><div><strong>Dual-band filters</strong>Hα + OIII and SII + OIII behind a colour camera: <span class="ui">Stack all filters</span> stacks each filter on its own, aligns the two stacks and opens them in SHO mix.</div><div><strong>Mosaic, comet</strong><span class="ui">What you are stacking</span>: <span class="ui">Mosaic</span> for several panels, <span class="ui">Comet</span> for a comet that moves among the stars.</div></div><p class="tip"><strong>Next:</strong> the <a href="tutorial-m13.html">M 13 tutorial</a> goes on from the stack: import its pipeline and process it.</p></section>
+  <div class="actions"><a class="button ghost" href="tutorials.html">← All tutorials</a><a class="button ghost" href="tutorial-m13.html">M 13 tutorial</a></div>
+</main>
+<footer class="site-footer">
+  <a class="brand" href="index.html"><img src="assets/logo-128.png" alt="" width="40" height="40"><span>COSMO</span></a>
+  <p>Stacking and processing of deep-sky images.<br>Free.</p>
+  <nav aria-label="Footer">
+    <a href="guide.html">Getting started</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="licence.html">Licence</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="mailto:contact@cosmo-astro.com">Contact</a>
+    <a class="follow-link" href="https://www.facebook.com/profile.php?id=61596157228182" rel="noopener" data-goatcounter-click="follow-facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4V14h2.8v8z"/></svg>Facebook</a>
+  </nav>
+  <small>© 2026 COSMO</small>
+</footer>
+<script src="app.js?v=20261206b"></script>
+<!-- mesure d'audience : GoatCounter, sans cookie ; les statistiques ne sont visibles que du proprietaire -->
+<script data-goatcounter="https://cosmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

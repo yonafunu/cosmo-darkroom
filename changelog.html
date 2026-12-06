@@ -8,7 +8,7 @@
   <title>Changelog — COSMO</title>
   <link rel="icon" href="assets/logo-64.png">
   <link rel="alternate" hreflang="fr" href="fr/changelog.html">
-  <link rel="stylesheet" href="style.css?v=20261206a">
+  <link rel="stylesheet" href="style.css?v=20261206b">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -37,6 +37,17 @@
   <h1>Changelog</h1>
   <p class="lead">What changes from one version of COSMO to the next.</p>
   <section class="release">
+    <h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 December 2026</time></h2>
+    <p class="release-headline">The stack window shows every sub, says why one is set aside, and finds your masters in a library</p>
+    <ul>
+      <li><strong>Stack</strong>: at the Selection step, every sub is a small picture with what became of it written on it: stacked, not kept, or set aside with its reason (cloudy, blurred, off target, could not align), the reference marked. Click to pick subs, right-click to keep them or set them aside, there or in <strong>Every sub (table)</strong>. The box above says how many subs COSMO set aside and why, with a button that opens <strong>Advanced alignment</strong> on the limit behind it; the measures, the table and Advanced alignment fold under <strong>Details</strong>. A new tutorial on the website, <em>Stacking, step by step</em>, goes through it.</li>
+      <li><strong>Stack</strong> has a calibration library: choose once, at the bottom of Calibration, the folder where you keep your masters. For any kind the subs lack, COSMO takes from it the master of their camera, gain, sensor temperature (within 3 °C), exposure length and filter, and says so on each line, or why none fits (another camera, another temperature…). A folder of darks, offsets and flats beside the subs is found whatever its name, and each line says where its frames were found.</li>
+      <li><strong>Stack</strong> over several nights: a sub's transparency is judged against a typical sub of the session, so a good night is no longer set aside because another was excellent; each sub counts by its noise, hazier subs counting less; a sub framed apart from the others (a Seestar recentred near dawn) no longer becomes the reference. The edges of a stack that only some subs reach (a meridian flip, a drift over the night) no longer carry a band of another colour. A stack of several exposure lengths (HDR) is previewed the way Stretch will show it, star cores included.</li>
+      <li><strong>SHO</strong> with a colour camera behind two dual-band filters (Hα + OIII and SII + OIII): <strong>Stack all filters</strong> stacks each filter, aligns the two stacks and opens them as the HO and SO layers of <strong>SHO mix</strong>; <strong>Open LRGB / SHO</strong> also knows files named "Hydrogen-alpha", "Oxygen III" or "Sulphur II". <strong>SHO mix</strong> has a fourth palette, <strong>Free</strong>, with a colour slider per line; its Lines tab draws where each line comes from and the colour it takes, and the big button goes on to the next tab.</li>
+      <li><strong>My sky</strong> becomes an observing log: an object seen at the eyepiece, or photographed with an image COSMO cannot place, can be ticked by hand (<strong>Mark as observed…</strong>), with the night, a note and a picture; its tick is blue and counts in each list. <strong>Sharpen</strong> (COSMOSharp AI): wide bright stars no longer sit in a rounded square with a dark rim. In <strong>Background</strong>, COSMO's own gradient model is now named <strong>COSMOBack</strong>, like COSMOSharp and COSMOStars.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.14.1</span> <time datetime="2026-12-04">4 December 2026</time></h2>
     <ul>
       <li><strong>Stack</strong> keeps the stack inside the folder you open, whether the subs lie in it or in Light, nights or filters, so <strong>Export</strong> proposes that folder; a folder named Light, or a Seestar "_sub" folder, keeps it beside. Subs without a filter no longer give the stack a name with "___".</li>
@@ -46,8 +57,8 @@
       <li><strong>Separate stars</strong> and <strong>Stars</strong> (StarXTerminator, COSMOStars): a new option, <em>Fill the dark holes round a few stars</em>, for the few stars that leave a dark hole in the image without stars — BlurXTerminator sharpening a star with a ring round it, which reducing or removing the stars then uncovers. Each hole is filled to the level of the nebula round it, only where the star was; a star on a dark lane or filament keeps it. Unticked by default: on a field full of filaments, a dark gap between two of them can be taken for a hole.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 November 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 November 2026</time></h2></summary>
     <p class="release-headline">My sky: all your images on the sky, as in a planetarium</p>
     <ul>
       <li><strong>My sky</strong> (new, Ctrl+K): the whole sky with your images laid at their place, and the <strong>Messier</strong>, <strong>Caldwell</strong>, <strong>NGC</strong> and <strong>IC</strong> objects as an album that fills up as you photograph them, each with a thumbnail cut from your own image. Its card opens the image again. Other images can be added: they are recognised from their stars alone, on your computer.</li>
@@ -56,7 +67,7 @@
       <li><strong>Window</strong>: a new logo and new icons. <strong>Apply Crop</strong> and <strong>Open in COSMO</strong> answer the click at once. <strong>Export</strong> proposes the folder of the current image. A skipped Nebula or Stars step no longer blocks after Recombine, and the RC-Astro licence check says what the tool answered.</li>
     </ul>
     <figure class="release-figure"><img src="assets/release-0.14-mysky-en.jpg" alt="My sky: Seestar stacks laid at their place on the sky, and the Messier objects photographed, each with a thumbnail from its image." loading="lazy"><figcaption>My sky: Seestar stacks laid at their place on the sky, and the Messier objects photographed, each with a thumbnail from its image.</figcaption></figure>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.13.0</span> <time datetime="2026-11-23">23 November 2026</time></h2></summary>
     <p class="release-headline">A star catalogue on your computer: fields are recognised anywhere in the sky, without waiting on the Gaia servers</p>
@@ -264,7 +275,7 @@
   </nav>
   <small>© 2026 COSMO</small>
 </footer>
-<script src="app.js?v=20261206a"></script>
+<script src="app.js?v=20261206b"></script>
 <!-- mesure d'audience : GoatCounter, sans cookie ; les statistiques ne sont visibles que du proprietaire -->
 <script data-goatcounter="https://cosmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
