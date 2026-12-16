@@ -37,6 +37,17 @@
   <h1>Changelog</h1>
   <p class="lead">What changes from one version of COSMO to the next.</p>
   <section class="release">
+    <h2><span class="release-version">0.16.0</span> <time datetime="2026-12-16">16 December 2026</time></h2>
+    <p class="release-headline">Remove halo takes off a bright star's reflections, One click has its Nebula cards, and nights from several programs stack together</p>
+    <ul>
+      <li><strong>Remove halo</strong> takes off the reflections a very bright star leaves behind a filter. Tick <strong>Reflections (off-centre discs)</strong> and right-click the star: the round veils beside it are found and listed, each a circle on the image that can be moved, resized, drawn by hand (<strong>Draw a reflection</strong>), fitted to its edge (<strong>Fit to its edge</strong>) or refined (<strong>Refine</strong>). With <strong>The star's own glow too</strong>, the star's glow goes as well. On a colour image the halo is read in the star's colour, so a nebula of another colour around the star is no longer taken for its halo. The page shows the version of the tool, <strong>Remove halo v2</strong>.</li>
+      <li><strong>One click</strong> has its two <strong>Nebulae</strong> cards: <strong>natural colours</strong> (no filter or an IR-cut filter) and <strong>dual-band</strong> (the LP filter of a Seestar: hydrogen red, oxygen cyan). Both are also in the pipeline menu, as <strong>Nebula natural colours</strong> and <strong>Nebula dual-band</strong>.</li>
+      <li><strong>Stack</strong> over several nights: a sub's transparency is judged against the typical sub of its own night and exposure length, so a whole night (another gain, equatorial beside alt-az) is no longer set aside as cloudy. Nights written by different programs (TIFFs converted by Siril, the ASIAIR's FITS) stack together, and nights that cannot are named with the reason. Subs Siril calibrated (“pp_”) are found and no dark is taken off them again; darks, offsets and flats converted by Siril with debayering are found. After the analysis, a right-click moves every sub set aside to a “rejected” folder beside it: nothing is deleted. The Calibration page stays open while you choose, and a kind set to <strong>None</strong> stays none. When the graphics memory runs short (many subs from a large colour sensor on a Mac), the stack goes on on the processor instead of stopping.</li>
+      <li><strong>Crop</strong> turns the image by any angle, to a tenth of a degree (<strong>Angle</strong>), and its frame keeps inside the turned image; ↻ 90° on a mirrored image now turns it clockwise. <strong>Star colours</strong> shows the field search as soon as <strong>Gaia</strong> is chosen. Without internet, <strong>Star colours</strong> and <strong>Colour calibration</strong> from Gaia no longer freeze COSMO: Stop works at once and the step says what is missing. Red and orange stars from Gaia take the colour a camera records, less yellow in Milky Way fields. <strong>Background</strong> with GraXpert says when GraXpert is waiting for its server; on macOS, COSMO runs it offline. In <strong>Stretch</strong>, the white point stays visible when the lower histogram is zoomed near black: a marker beyond the view waits at its edge, hollow.</li>
+      <li><strong>File &gt; My COSMO data</strong> shows the folder where COSMO keeps everything it writes for you, and exports it as one zip that another computer imports. <strong>My sky</strong> remembers where an image was exported: when the file you opened is gone, <strong>Open in COSMO</strong> opens the export. <strong>Open With</strong> from the Finder opens the file in COSMO, and an opened image is centred and whole. Fewer second clicks: a step clicked during a preview, a number typed without Return, <strong>Apply</strong> that stays in place. <strong>Undo</strong> selects the step it gives back. The side panels are named <strong>Steps</strong> and <strong>Settings</strong>, the top buttons <strong>Open image</strong> and <strong>Stack subs</strong>.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 December 2026</time></h2>
     <p class="release-headline">The stack window shows every sub, says why one is set aside, and finds your masters in a library</p>
     <ul>
@@ -47,8 +58,8 @@
       <li><strong>My sky</strong> becomes an observing log: an object seen at the eyepiece, or photographed with an image COSMO cannot place, can be ticked by hand (<strong>Mark as observed…</strong>), with the night, a note and a picture; its tick is blue and counts in each list. <strong>Sharpen</strong> (COSMOSharp AI): wide bright stars no longer sit in a rounded square with a dark rim. In <strong>Background</strong>, COSMO's own gradient model is now named <strong>COSMOBack</strong>, like COSMOSharp and COSMOStars.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.14.1</span> <time datetime="2026-12-04">4 December 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.14.1</span> <time datetime="2026-12-04">4 December 2026</time></h2></summary>
     <ul>
       <li><strong>Stack</strong> keeps the stack inside the folder you open, whether the subs lie in it or in Light, nights or filters, so <strong>Export</strong> proposes that folder; a folder named Light, or a Seestar "_sub" folder, keeps it beside. Subs without a filter no longer give the stack a name with "___".</li>
       <li><strong>Stretch</strong> works on stacks of several exposure lengths, whose sky is very faint: the image no longer stays dark, and the histograms and level boxes follow such a sky. Zooming the histogram with a trackpad follows the swipe, a sideways swipe pans it and a pinch zooms.</li>
@@ -56,7 +67,7 @@
       <li><strong>SHO mix</strong> on separate Hα, OIII and SII files: bright stars no longer leave a dark blotch once removed (choosing a proposal in the mixing workshop took their halos out again), and the bright rims and small knots of a nebula are no longer taken for stars and painted orange; without SII the proposals stay HOO.</li>
       <li><strong>Separate stars</strong> and <strong>Stars</strong> (StarXTerminator, COSMOStars): a new option, <em>Fill the dark holes round a few stars</em>, for the few stars that leave a dark hole in the image without stars — BlurXTerminator sharpening a star with a ring round it, which reducing or removing the stars then uncovers. Each hole is filled to the level of the nebula round it, only where the star was; a star on a dark lane or filament keeps it. Unticked by default: on a field full of filaments, a dark gap between two of them can be taken for a hole.</li>
     </ul>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.14.0</span> <time datetime="2026-11-29">29 November 2026</time></h2></summary>
     <p class="release-headline">My sky: all your images on the sky, as in a planetarium</p>
