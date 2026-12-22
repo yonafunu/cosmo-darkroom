@@ -37,6 +37,31 @@
   <h1>Changelog</h1>
   <p class="lead">What changes from one version of COSMO to the next.</p>
   <section class="release">
+    <h2><span class="release-version">0.17.0</span> <time datetime="2026-12-22">22 December 2026</time></h2>
+    <p class="release-headline">A frosted glass window around your photo, and One click results you can customise</p>
+    <ul>
+      <li><strong>Stack</strong> reads Unistellar folders (eVscope, Equinox): the telescope's master dark is found, its own stack and preview are left out, the target and pointing come from the files, and a dark taken far from the subs' temperature is pointed out. Short colour subs no longer leave green and violet blotches in the sky.</li>
+      <li><strong>One click</strong>: <strong>Faint nebulosity</strong> now works on the nebula without its stars (at the end of Nebula) instead of after the stars are put back: it no longer makes them swell.</li>
+      <li><strong>One click</strong> has a <strong>Customise</strong> button on its result: the picture fills the window and a bar over it sets Faint nebulosity, Hα boost, the sky, the stars, the colours and the detail, each with four close-ups and a slider, previewed sharp on the part you are looking at. The choices add up, and every one stays a step you can change in the workshop. While a dose is being calculated, the COSMO logo turns over the picture and says what it is working on, instead of a blurry preview. Faint nebulosity and Hα boost also stay as quick settings to the right of the result, four close-ups each.</li>
+      <li><strong>Galaxy</strong> (also One click Galaxies): no Hα boost nor Faint nebulosity by default. Both can be added to the right of the result.</li>
+      <li><strong>Faint nebulosity</strong> has <strong>Calm colours</strong>: in the darkest regions it brings out, the colour that is only noise fades to grey, so the sky no longer breaks into green and magenta patches; the nebula keeps its own. On by default in the two One click Nebulae.</li>
+      <li><strong>One click</strong> frames the object for you: beside Auto, <strong>Subject</strong> finds the galaxy, nebula or cluster and frames it closer. A tight frame, found or drawn, is now cut at the very end: the whole field is processed first, and the sky around a small object no longer fills with noise. While it works, it tells the time left, learnt from what each step takes on your computer.</li>
+      <li><strong>Galaxy</strong>: the sky is dark again, as it was before Faint nebulosity left that pipeline.</li>
+      <li><strong>Curves</strong>: adjusting a Curves already applied shows the final result live while the curve moves, steps after it included; the whole image follows when the mouse is released, with no extra click.</li>
+      <li><strong>Narrowband palette</strong>: the glow and reflections of a bright star stay white instead of turning into a cyan disc (One click dual-band on the Horsehead).</li>
+      <li><strong>Steps</strong>: a group you opened stays open when the selection moves to another group.</li>
+      <li><strong>Star catalogue</strong>: a download tries again after a network cut, and goes on from where it stopped instead of starting over.</li>
+      <li><strong>Stars</strong>, <strong>Separate stars</strong>: COSMOStars stays the default once StarNet is installed; StarNet is picked by hand in the step.</li>
+      <li><strong>Export</strong>: an image not stretched yet comes out in PNG and JPEG as you see it on screen, no longer much darker; FITS and TIFF keep the linear data.</li>
+      <li><strong>Tools</strong>: the search understands French, with or without accents (« bruit », « étoiles », « enlever le bruit »).</li>
+      <li><strong>My sky</strong>: an image taken off with <strong>Remove</strong> stays off (<strong>Add images…</strong> puts it back). The NGC and IC lists go to their end. Two images of the same object write its name once.</li>
+      <li><strong>My sky</strong>, <strong>Lab</strong>, <strong>Star colours</strong>: a finished image (JPEG, PNG, stretched TIFF) is recognised from its stars like a linear stack, even with many stars burnt to white. When SIMBAD does not answer, the field is looked for from the stars alone, and its servers are asked all at once: no more long wait.</li>
+      <li><strong>Main window</strong>: the panels are frosted glass, with the photo showing softly through them, and a very soft, dark reflection of its own colours surrounds it. <strong>View &gt; Ambience</strong> brings back plain black around the photo.</li>
+      <li><strong>Steps</strong>: each group is a glass card, and a thread runs down through them: lit as far as you have got, grey for what is left. A folded card shows the icons of its tools, and only the step selected shows its settings. The heading keeps the name of the object; the file name is in its tooltip.</li>
+      <li><strong>Report a problem</strong> (new, <em>Help</em>): COSMO keeps a log of its errors on your computer, and tells you at the next start when it could not close properly. The window shows the whole report and helps you send it by e-mail; COSMO sends nothing by itself.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.16.0</span> <time datetime="2026-12-16">16 December 2026</time></h2>
     <p class="release-headline">Remove halo takes off a bright star's reflections, One click has its Nebula cards, and nights from several programs stack together</p>
     <ul>
@@ -47,8 +72,8 @@
       <li><strong>File &gt; My COSMO data</strong> shows the folder where COSMO keeps everything it writes for you, and exports it as one zip that another computer imports. <strong>My sky</strong> remembers where an image was exported: when the file you opened is gone, <strong>Open in COSMO</strong> opens the export. <strong>Open With</strong> from the Finder opens the file in COSMO, and an opened image is centred and whole. Fewer second clicks: a step clicked during a preview, a number typed without Return, <strong>Apply</strong> that stays in place. <strong>Undo</strong> selects the step it gives back. The side panels are named <strong>Steps</strong> and <strong>Settings</strong>, the top buttons <strong>Open image</strong> and <strong>Stack subs</strong>.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 December 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 December 2026</time></h2></summary>
     <p class="release-headline">The stack window shows every sub, says why one is set aside, and finds your masters in a library</p>
     <ul>
       <li><strong>Stack</strong>: at the Selection step, every sub is a small picture with what became of it written on it: stacked, not kept, or set aside with its reason (cloudy, blurred, off target, could not align), the reference marked. Click to pick subs, right-click to keep them or set them aside, there or in <strong>Every sub (table)</strong>. The box above says how many subs COSMO set aside and why, with a button that opens <strong>Advanced alignment</strong> on the limit behind it; the measures, the table and Advanced alignment fold under <strong>Details</strong>. A new tutorial on the website, <em>Stacking, step by step</em>, goes through it.</li>
@@ -57,7 +82,7 @@
       <li><strong>SHO</strong> with a colour camera behind two dual-band filters (Hα + OIII and SII + OIII): <strong>Stack all filters</strong> stacks each filter, aligns the two stacks and opens them as the HO and SO layers of <strong>SHO mix</strong>; <strong>Open LRGB / SHO</strong> also knows files named "Hydrogen-alpha", "Oxygen III" or "Sulphur II". <strong>SHO mix</strong> has a fourth palette, <strong>Free</strong>, with a colour slider per line; its Lines tab draws where each line comes from and the colour it takes, and the big button goes on to the next tab.</li>
       <li><strong>My sky</strong> becomes an observing log: an object seen at the eyepiece, or photographed with an image COSMO cannot place, can be ticked by hand (<strong>Mark as observed…</strong>), with the night, a note and a picture; its tick is blue and counts in each list. <strong>Sharpen</strong> (COSMOSharp AI): wide bright stars no longer sit in a rounded square with a dark rim. In <strong>Background</strong>, COSMO's own gradient model is now named <strong>COSMOBack</strong>, like COSMOSharp and COSMOStars.</li>
     </ul>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.14.1</span> <time datetime="2026-12-04">4 December 2026</time></h2></summary>
     <ul>

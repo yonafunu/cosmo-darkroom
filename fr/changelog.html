@@ -37,6 +37,31 @@
   <h1>Nouveautés</h1>
   <p class="lead">Ce qui change d'une version de COSMO à la suivante.</p>
   <section class="release">
+    <h2><span class="release-version">0.17.0</span> <time datetime="2026-12-22">22 décembre 2026</time></h2>
+    <p class="release-headline">Une fenêtre en verre dépoli autour de votre photo, et One click se personnalise</p>
+    <ul>
+      <li><strong>Stack</strong> lit les dossiers Unistellar (eVscope, Equinox) : le dark maître du télescope est trouvé, son propre empilement et l'aperçu sont laissés de côté, la cible et le pointage viennent des fichiers, et un dark pris loin de la température des poses est signalé. Les poses couleur courtes ne laissent plus de taches vertes et violettes dans le ciel.</li>
+      <li><strong>One click</strong> : <strong>Faint nebulosity</strong> travaille maintenant sur la nébuleuse sans ses étoiles (à la fin de Nebula) au lieu d'après leur retour : il ne les fait plus enfler.</li>
+      <li><strong>One click</strong> a un bouton <strong>Personnaliser</strong> sur son résultat : la photo remplit la fenêtre et une barre posée dessus règle Faint nebulosity, Hα boost, le ciel, les étoiles, les couleurs et les détails, chacun avec quatre gros plans et un curseur, avec un aperçu net de la partie que vous regardez. Les choix s'ajoutent, et chacun reste une étape à retoucher dans l'atelier. Pendant le calcul d'une dose, le logo COSMO tourne sur la photo et dit ce qui se prépare, au lieu d'un aperçu flou. Faint nebulosity et Hα boost restent aussi en réglages rapides à droite du résultat, quatre gros plans chacun.</li>
+      <li><strong>Galaxie</strong> (aussi One click Galaxies) : plus de Hα boost ni de Faint nebulosity par défaut. Les deux s'ajoutent à droite du résultat.</li>
+      <li><strong>Faint nebulosity</strong> a <strong>Calmer les couleurs</strong> : dans les zones les plus sombres qu'il fait monter, la couleur qui n'est que du bruit revient au gris, et le ciel ne se couvre plus de taches vertes et magenta ; la nébuleuse garde les siennes. Actif par défaut dans les deux One click Nébuleuses.</li>
+      <li><strong>One click</strong> cadre l'objet pour vous : à côté d'Auto, <strong>Sujet</strong> trouve la galaxie, la nébuleuse ou l'amas et le cadre de plus près. Un cadre serré, trouvé ou tracé, se coupe maintenant tout à la fin : le champ entier est traité d'abord, et le ciel autour d'un petit objet ne se remplit plus de bruit. Pendant le traitement, il dit le temps qui reste, appris de ce que chaque étape prend sur votre ordinateur.</li>
+      <li><strong>Galaxie</strong> : le ciel est de nouveau sombre, comme avant que Faint nebulosity quitte ce pipeline.</li>
+      <li><strong>Curves</strong> : modifier une courbe déjà appliquée montre le résultat final en direct pendant que la courbe bouge, étapes suivantes comprises ; l'image entière suit au relâcher de la souris, sans clic de plus.</li>
+      <li><strong>Narrowband palette</strong> : la lueur et les reflets d'une étoile brillante restent blancs au lieu de devenir un disque cyan (One click dual-band sur la Tête de Cheval).</li>
+      <li><strong>Étapes</strong> : un groupe que vous avez ouvert reste ouvert quand la sélection passe à un autre groupe.</li>
+      <li><strong>Catalogue d'étoiles</strong> : un téléchargement réessaie après une coupure du réseau, et reprend où il s'était arrêté au lieu de repartir de zéro.</li>
+      <li><strong>Stars</strong>, <strong>Séparer les étoiles</strong> : COSMOStars reste l'outil par défaut une fois StarNet installé ; StarNet se choisit à la main dans l'étape.</li>
+      <li><strong>Export</strong> : une image pas encore étirée sort en PNG et en JPEG telle que vous la voyez à l'écran, et non plus bien plus sombre ; le FITS et le TIFF gardent les données linéaires.</li>
+      <li><strong>Tools</strong> : la recherche comprend le français, avec ou sans accents (« bruit », « étoiles », « enlever le bruit »).</li>
+      <li><strong>My sky</strong> : une image retirée avec <strong>Retirer</strong> ne revient plus (<strong>Ajouter des images…</strong> la remet). Les listes NGC et IC vont jusqu'au bout. Deux images du même objet n'écrivent son nom qu'une fois.</li>
+      <li><strong>My sky</strong>, <strong>Lab</strong>, <strong>Star colours</strong> : une image finie (JPEG, PNG, TIFF étiré) est reconnue à ses étoiles comme un empilement linéaire, même avec beaucoup d'étoiles brûlées. Quand SIMBAD ne répond pas, le champ est cherché par les seules étoiles, et ses serveurs sont interrogés tous en même temps : plus de longue attente.</li>
+      <li><strong>Fenêtre principale</strong> : les panneaux sont en verre dépoli, la photo se devine en douceur au travers, et un reflet très flou et sombre de ses propres couleurs l'entoure. <strong>View &gt; Ambiance</strong> remet du noir autour de la photo.</li>
+      <li><strong>Étapes</strong> : chaque groupe est une carte de verre, et un fil les traverse de haut en bas : allumé jusqu'où vous en êtes, gris pour ce qui reste. Une carte fermée montre les icônes de ses outils, et seule l'étape choisie montre ses réglages. L'en-tête garde le nom de l'objet ; celui du fichier est dans l'infobulle.</li>
+      <li><strong>Signaler un problème</strong> (nouveau, <em>Aide</em>) : COSMO garde un journal de ses erreurs sur votre ordinateur, et vous dit au lancement suivant s'il n'a pas pu se fermer normalement. La fenêtre montre tout le rapport et vous aide à l'envoyer par e-mail ; COSMO n'envoie rien tout seul.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.16.0</span> <time datetime="2026-12-16">16 décembre 2026</time></h2>
     <p class="release-headline">Remove halo retire les reflets d'une étoile brillante, One click a ses cartes Nébuleuse, et des nuits de plusieurs logiciels s'empilent ensemble</p>
     <ul>
@@ -47,8 +72,8 @@
       <li><strong>Fichier &gt; Mes données COSMO</strong> montre le dossier où COSMO garde tout ce qu'il écrit pour vous, et l'exporte en un zip qu'un autre ordinateur importe. <strong>Mon ciel</strong> retient où une image a été exportée : quand le fichier ouvert a disparu, <strong>Ouvrir dans COSMO</strong> ouvre l'export. <strong>Ouvrir avec</strong> depuis le Finder ouvre le fichier dans COSMO, et une image ouverte est centrée et entière. Moins de seconds clics : une étape cliquée pendant un aperçu, un nombre tapé sans Entrée, <strong>Appliquer</strong> qui reste à sa place. <strong>Annuler</strong> sélectionne l'étape qu'il rend. Les panneaux s'appellent <strong>Étapes</strong> et <strong>Réglages</strong>, les boutons du haut <strong>Ouvrir une image</strong> et <strong>Empiler des poses</strong>.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 décembre 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 décembre 2026</time></h2></summary>
     <p class="release-headline">La fenêtre d'empilement montre chaque pose, dit pourquoi elle est écartée, et trouve vos masters dans une bibliothèque</p>
     <ul>
       <li><strong>Stack</strong> : à l'étape Sélection, chaque pose est une petite image où est écrit ce qu'elle est devenue : empilée, non retenue, ou écartée avec sa raison (voilée, floue, hors cible, non alignable), la référence marquée. Un clic choisit des poses, un clic droit les garde ou les écarte, là ou dans <strong>Toutes les poses (tableau)</strong>. L'encadré au-dessus dit combien de poses COSMO a écartées et pourquoi, avec un bouton qui ouvre <strong>Alignement avancé</strong> sur la limite en cause ; les mesures, le tableau et Alignement avancé se replient sous <strong>Détails</strong>. Un nouveau tutoriel sur le site, <em>Empiler, pas à pas</em>, en fait le tour.</li>
@@ -57,7 +82,7 @@
       <li><strong>SHO</strong> avec une caméra couleur derrière deux filtres bi-bande (Hα + OIII et SII + OIII) : <strong>Empiler tous les filtres</strong> empile chaque filtre, aligne les deux piles et les ouvre comme couches HO et SO du <strong>SHO mix</strong> ; <strong>Open LRGB / SHO</strong> reconnaît aussi les fichiers nommés « Hydrogen-alpha », « Oxygen III » ou « Sulphur II ». <strong>SHO mix</strong> a une quatrième palette, <strong>Libre</strong>, avec un curseur de couleur par raie ; son onglet Raies dessine d'où vient chaque raie et la couleur qu'elle prend, et le gros bouton passe à l'onglet suivant.</li>
       <li><strong>My sky</strong> devient un carnet d'observation : un objet vu à l'oculaire, ou photographié avec une image que COSMO ne sait pas placer, se coche à la main (<strong>Marquer comme observé…</strong>), avec la nuit, une note et une image ; sa coche est bleue et compte dans chaque liste. <strong>Sharpen</strong> (COSMOSharp AI) : les étoiles brillantes et larges ne sont plus posées dans un carré arrondi au bord sombre. Dans <strong>Background</strong>, le modèle de gradient de COSMO s'appelle désormais <strong>COSMOBack</strong>, comme COSMOSharp et COSMOStars.</li>
     </ul>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.14.1</span> <time datetime="2026-12-04">4 décembre 2026</time></h2></summary>
     <ul>
