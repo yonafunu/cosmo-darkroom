@@ -37,6 +37,25 @@
   <h1>Nouveautés</h1>
   <p class="lead">Ce qui change d'une version de COSMO à la suivante.</p>
   <section class="release">
+    <h2><span class="release-version">0.17.1</span> <time datetime="2026-12-29">29 décembre 2026</time></h2>
+    <ul>
+      <li><strong>Ouvrir</strong>, <strong>Enregistrer</strong> (Windows) : quand COSMO s'arrête alors que la fenêtre de fichiers de Windows est ouverte (l'extension d'un autre logiciel peut le fermer), il utilise sa propre fenêtre dès le lancement suivant. <strong>Affichage &gt; Fenêtre de fichiers de Windows</strong> revient à l'autre.</li>
+      <li><strong>Signaler un problème</strong> : le journal garde la fin d'une longue trace, là où est le plantage, et n'écrit qu'une fois une erreur répétée de nombreuses fois. Quand COSMO ne répond plus pendant plusieurs secondes, le journal dit où il est bloqué.</li>
+      <li><strong>Recombine</strong> : les étoiles sont remises à 100 % par défaut dans tous les pipelines et tous les One click (Classic était à 141 %, Cluster à 102 %).</li>
+      <li><strong>Mon ciel</strong>, <strong>Par les étoiles</strong> : une image finie signée d'un titre ou d'un logo (<strong>Annotation</strong>) est reconnue, les grandes mosaïques le sont plus vite, et une image qui a peu d'étoiles est aussi cherchée autour de l'objet que nomme son fichier. On peut déposer des images sur la fenêtre Mon ciel.</li>
+      <li><strong>Aide &gt; Chercher les mises à jour maintenant</strong> répond toujours dans une fenêtre, même quand il n'y a rien de nouveau. <strong>À propos de COSMO</strong> a un lien vers le site.</li>
+      <li><strong>Ouvrir</strong> : les très grandes images JPEG et PNG (mosaïques) ne sont plus refusées.</li>
+      <li><strong>Lab</strong> : la vue <strong>Temps de lumière</strong> s'ouvre de nouveau ; elle pouvait rester éteinte.</li>
+      <li><strong>Étapes</strong> : <strong>Tout déplier</strong> et <strong>Historique</strong> ont de nouveau leur nom, sous Ajouter une étape.</li>
+      <li><strong>SHO mix</strong> : deux piles bi-bande (Hα + OIII, SII + OIII) bien alignées pouvaient passer pour décalées, et le SII était écarté. Le contrôle se fait maintenant sur les étoiles. Quand une couche est vraiment écartée, une fenêtre le dit.</li>
+      <li><strong>SHO mix</strong> : quand le ciel de la couche SO était plus sombre que celui de la couche HO, l'essentiel du SII était coupé au noir et il restait des halos rouges autour des étoiles. Il est maintenant gardé en entier.</li>
+      <li><strong>SHO mix</strong> : la couleur naturelle (ou blanche) des étoiles ne déborde plus sur la nébuleuse autour d'elles, ce qui laissait des taches bleues et dorées dans un champ très étoilé.</li>
+      <li><strong>Separate stars</strong>, <strong>Stars</strong> : sur les très grandes images (mosaïques), la reconstruction du ciel sous les étoiles pouvait manquer de mémoire et arrêter l'étape. Elle en demande maintenant beaucoup moins.</li>
+      <li><strong>Stack</strong>, plusieurs nuits : une nuit sans flats de son filtre prend ceux du même filtre de la nuit la plus proche, et non plus les flats d'un autre filtre faits ce soir-là.</li>
+      <li><strong>One click</strong> : <strong>Personnaliser</strong> est maintenant un bouton de couleur juste sous Faint nebulosity et Hα boost, au lieu d'être en bas du résultat.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.17.0</span> <time datetime="2026-12-22">22 décembre 2026</time></h2>
     <p class="release-headline">Une fenêtre en verre dépoli autour de votre photo, et One click se personnalise</p>
     <ul>
@@ -61,8 +80,8 @@
       <li><strong>Signaler un problème</strong> (nouveau, <em>Aide</em>) : COSMO garde un journal de ses erreurs sur votre ordinateur, et vous dit au lancement suivant s'il n'a pas pu se fermer normalement. La fenêtre montre tout le rapport et vous aide à l'envoyer par e-mail ; COSMO n'envoie rien tout seul.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.16.0</span> <time datetime="2026-12-16">16 décembre 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.16.0</span> <time datetime="2026-12-16">16 décembre 2026</time></h2></summary>
     <p class="release-headline">Remove halo retire les reflets d'une étoile brillante, One click a ses cartes Nébuleuse, et des nuits de plusieurs logiciels s'empilent ensemble</p>
     <ul>
       <li><strong>Remove halo</strong> retire les reflets qu'une étoile très brillante laisse derrière un filtre. Cochez <strong>Reflets (disques décentrés)</strong> et faites un clic droit sur l'étoile : les voiles ronds à côté d'elle sont trouvés et listés, chacun un cercle sur l'image qui se déplace, se redimensionne, se trace à la main (<strong>Tracer un reflet</strong>), se cale sur son bord (<strong>Caler sur son bord</strong>) ou s'affine (<strong>Affiner</strong>). Avec <strong>La lueur de l'étoile aussi</strong>, la lueur de l'étoile part également. Sur une image couleur, le halo est lu dans la couleur de l'étoile : une nébuleuse d'une autre couleur autour de l'étoile n'est plus prise pour son halo. La page affiche la version de l'outil, <strong>Remove halo v2</strong>.</li>
@@ -71,7 +90,7 @@
       <li><strong>Crop</strong> tourne l'image de n'importe quel angle, au dixième de degré (<strong>Angle</strong>), et son cadre reste dans l'image tournée ; ↻ 90° sur une image en miroir la tourne désormais dans le sens horaire. <strong>Star colours</strong> montre la recherche du champ dès que <strong>Gaia</strong> est choisi. Sans internet, <strong>Star colours</strong> et <strong>Colour calibration</strong> avec Gaia ne figent plus COSMO : Arrêter agit tout de suite et l'étape dit ce qui manque. Les étoiles rouges et orangées de Gaia prennent la couleur qu'enregistre une caméra, moins jaune dans les champs de la Voie lactée. <strong>Background</strong> avec GraXpert dit quand GraXpert attend son serveur ; sur macOS, COSMO le fait travailler hors ligne. Dans <strong>Stretch</strong>, le point blanc reste visible quand l'histogramme du bas est zoomé près du noir : un repère hors de la vue attend à son bord, creux.</li>
       <li><strong>Fichier &gt; Mes données COSMO</strong> montre le dossier où COSMO garde tout ce qu'il écrit pour vous, et l'exporte en un zip qu'un autre ordinateur importe. <strong>Mon ciel</strong> retient où une image a été exportée : quand le fichier ouvert a disparu, <strong>Ouvrir dans COSMO</strong> ouvre l'export. <strong>Ouvrir avec</strong> depuis le Finder ouvre le fichier dans COSMO, et une image ouverte est centrée et entière. Moins de seconds clics : une étape cliquée pendant un aperçu, un nombre tapé sans Entrée, <strong>Appliquer</strong> qui reste à sa place. <strong>Annuler</strong> sélectionne l'étape qu'il rend. Les panneaux s'appellent <strong>Étapes</strong> et <strong>Réglages</strong>, les boutons du haut <strong>Ouvrir une image</strong> et <strong>Empiler des poses</strong>.</li>
     </ul>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 décembre 2026</time></h2></summary>
     <p class="release-headline">La fenêtre d'empilement montre chaque pose, dit pourquoi elle est écartée, et trouve vos masters dans une bibliothèque</p>

@@ -37,6 +37,25 @@
   <h1>Changelog</h1>
   <p class="lead">What changes from one version of COSMO to the next.</p>
   <section class="release">
+    <h2><span class="release-version">0.17.1</span> <time datetime="2026-12-29">29 December 2026</time></h2>
+    <ul>
+      <li><strong>Open</strong>, <strong>Save</strong> (Windows): when COSMO stops while the Windows file window is open (an extension of another program can close it), it uses its own file window from the next start. <strong>View &gt; Windows file window</strong> goes back to the other.</li>
+      <li><strong>Report a problem</strong>: the log keeps the end of a long trace, where the crash is, and writes an error repeated many times only once. When COSMO stops responding for several seconds, the log says where it is stuck.</li>
+      <li><strong>Recombine</strong>: the stars go back at 100 % by default in every pipeline and every One click (Classic used 141 %, Cluster 102 %).</li>
+      <li><strong>My sky</strong>, <strong>From the stars</strong>: a finished image signed with a title or a logo (<strong>Annotation</strong>) is recognised, large mosaics are recognised faster, and an image with few stars is also looked for around the object its file name holds. Images can be dropped on the My sky window.</li>
+      <li><strong>Help &gt; Check for updates now</strong> always answers in a window, also when there is nothing new. <strong>About COSMO</strong> has a link to the website.</li>
+      <li><strong>Open</strong>: very large JPEG and PNG images (mosaics) are no longer refused.</li>
+      <li><strong>Lab</strong>: the <strong>Light time</strong> view opens again; it could stay off.</li>
+      <li><strong>Steps</strong>: <strong>Expand all</strong> and <strong>Edit history</strong> have their names again, under Add a step.</li>
+      <li><strong>SHO mix</strong>: two dual-band stacks (Hα + OIII, SII + OIII) that were well aligned could be taken for shifted, and the SII left out. The check now uses the stars. When a layer really is left out, a window says so.</li>
+      <li><strong>SHO mix</strong>: when the sky of the SO layer was darker than that of the HO layer, most of the SII was cut to black and red halos were left around the stars. All of it is kept now.</li>
+      <li><strong>SHO mix</strong>: the natural (or white) colour of the stars no longer spills onto the nebula around them, which left blue and gold patches in a field full of stars.</li>
+      <li><strong>Separate stars</strong>, <strong>Stars</strong>: on very large images (mosaics), rebuilding the sky under the stars could run out of memory and stop the step. It needs much less memory now.</li>
+      <li><strong>Stack</strong>, several nights: a night without flats of its filter takes those of the same filter from the nearest night, no longer the flats of another filter taken that evening.</li>
+      <li><strong>One click</strong>: <strong>Customise</strong> is now a coloured button right under Faint nebulosity and Hα boost, instead of at the bottom of the result.</li>
+    </ul>
+  </section>
+  <section class="release">
     <h2><span class="release-version">0.17.0</span> <time datetime="2026-12-22">22 December 2026</time></h2>
     <p class="release-headline">A frosted glass window around your photo, and One click results you can customise</p>
     <ul>
@@ -61,8 +80,8 @@
       <li><strong>Report a problem</strong> (new, <em>Help</em>): COSMO keeps a log of its errors on your computer, and tells you at the next start when it could not close properly. The window shows the whole report and helps you send it by e-mail; COSMO sends nothing by itself.</li>
     </ul>
   </section>
-  <section class="release">
-    <h2><span class="release-version">0.16.0</span> <time datetime="2026-12-16">16 December 2026</time></h2>
+  <details class="release">
+    <summary><h2><span class="release-version">0.16.0</span> <time datetime="2026-12-16">16 December 2026</time></h2></summary>
     <p class="release-headline">Remove halo takes off a bright star's reflections, One click has its Nebula cards, and nights from several programs stack together</p>
     <ul>
       <li><strong>Remove halo</strong> takes off the reflections a very bright star leaves behind a filter. Tick <strong>Reflections (off-centre discs)</strong> and right-click the star: the round veils beside it are found and listed, each a circle on the image that can be moved, resized, drawn by hand (<strong>Draw a reflection</strong>), fitted to its edge (<strong>Fit to its edge</strong>) or refined (<strong>Refine</strong>). With <strong>The star's own glow too</strong>, the star's glow goes as well. On a colour image the halo is read in the star's colour, so a nebula of another colour around the star is no longer taken for its halo. The page shows the version of the tool, <strong>Remove halo v2</strong>.</li>
@@ -71,7 +90,7 @@
       <li><strong>Crop</strong> turns the image by any angle, to a tenth of a degree (<strong>Angle</strong>), and its frame keeps inside the turned image; ↻ 90° on a mirrored image now turns it clockwise. <strong>Star colours</strong> shows the field search as soon as <strong>Gaia</strong> is chosen. Without internet, <strong>Star colours</strong> and <strong>Colour calibration</strong> from Gaia no longer freeze COSMO: Stop works at once and the step says what is missing. Red and orange stars from Gaia take the colour a camera records, less yellow in Milky Way fields. <strong>Background</strong> with GraXpert says when GraXpert is waiting for its server; on macOS, COSMO runs it offline. In <strong>Stretch</strong>, the white point stays visible when the lower histogram is zoomed near black: a marker beyond the view waits at its edge, hollow.</li>
       <li><strong>File &gt; My COSMO data</strong> shows the folder where COSMO keeps everything it writes for you, and exports it as one zip that another computer imports. <strong>My sky</strong> remembers where an image was exported: when the file you opened is gone, <strong>Open in COSMO</strong> opens the export. <strong>Open With</strong> from the Finder opens the file in COSMO, and an opened image is centred and whole. Fewer second clicks: a step clicked during a preview, a number typed without Return, <strong>Apply</strong> that stays in place. <strong>Undo</strong> selects the step it gives back. The side panels are named <strong>Steps</strong> and <strong>Settings</strong>, the top buttons <strong>Open image</strong> and <strong>Stack subs</strong>.</li>
     </ul>
-  </section>
+  </details>
   <details class="release">
     <summary><h2><span class="release-version">0.15.0</span> <time datetime="2026-12-06">6 December 2026</time></h2></summary>
     <p class="release-headline">The stack window shows every sub, says why one is set aside, and finds your masters in a library</p>
